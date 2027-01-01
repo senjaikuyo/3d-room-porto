@@ -416,3 +416,19 @@ def awanan(x,y,z,s):
     me=bpy.data.meshes.new('awanan'); bm.to_mesh(me); bm.free(); me.materials.append(MAT['daunJ1']); me.materials.append(MAT['daunJ2']); o=bpy.data.objects.new('awanan',me); col.objects.link(o); o.parent=g
 for a in((.36,-.05,.73,.8),(-.36,-.06,.89,.86),(.03,.02,1.13,1.02)): awanan(*a)
 mark('bonsai',(2.79,2.66,3.08))
+# lonceng angin di rel gorden, di depan jendela
+LY=.42; g,W=grup((X0+.34,LY,6.12),58,1.45); garis([(0,.055,.0),(0,0,.055),(0,-.055,0),(0,0,-.055),(0,.055,0)],.011,'hitamJ',g,u=4); garis([(0,0,-.05),(0,0,-.17)],.008,'hitamJ',g,u=1)
+lathe('genta',lengkung([(0,0),(.055,-.006),(.105,-.04),(.132,-.095),(.135,-.15),(.116,-.2)],2)+[(.104,-.2),(.118,-.15),(.1,-.06),(0,-.03)],(0,0,-.15),'kaca',k=28,parent=g); LG=lambda a,z,r:(r*math.sin(a),-r*math.cos(a),z)
+for a0,z0,q in((-.35,-.245,1),(.62,-.285,.8),(-1.45,-.28,.8),(1.6,-.25,.9)):   # bunga sakura di genta
+    for i in range(5): b_=R(72*i+90); bola(.0155*q,LG(a0+.021*q*math.cos(b_)/.13,z0+.021*q*math.sin(b_),.1325),'hati',(1,1,1),par=g,n=1)
+    bola(.011*q,LG(a0,z0,.138),'krem',par=g,n=1)
+garis([(.134*math.cos(t),.134*math.sin(t),-.325) for t in[2*math.pi*i/12 for i in range(13)]],.007,'navyJ',g,u=2,v=1); bola(.022,(0,0,-.36),'emasJ',par=g)
+garis([(0,0,-.3),(0,0,-.47)],.006,'hitamJ',g,u=1); box('kertasL',(.12,.012,.3),(0,0,-.76),'merahJ',.004,(0,0,R(14)),1,g); box('pitaL',(.121,.016,.05),(0,0,-.54),'krem',.003,(0,0,R(14)),1,g); mark('lonceng',(X0+.34,LY,6.12))
+JEPANG=('kotak_pos','surat','daruma','kucing','kucing_tangan','konsol','bonsai','lonceng'); TANAM|=set(JEPANG)
+mark('diam')
+for g_ in TANAM-set(JEPANG):
+    for o in GR.get(g_,[]):
+        if o.type=='CURVE': o.data.bevel_resolution=1; o.data.resolution_u=4
+        if o.name.startswith('semak'): m=o.modifiers.new('s','SUBSURF'); m.render_levels=m.levels=0
+        if o.name.startswith('kelopak'): m=o.modifiers.new('d','DECIMATE'); m.ratio=.25
+        if o.name.startswith('daun'): o.modifiers.remove(o.modifiers['b']); m=o.modifiers.new('d','DECIMATE'); m.ratio=.6
