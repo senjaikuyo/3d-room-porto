@@ -9,6 +9,14 @@
         "tautan": "https://github.com/senjaikuyo/eye_lens/releases",
         "label": "Rilis di GitHub",
         "kecil": "APK untuk Android 7 ke atas"
+      },
+      {
+        "nama": "JALA",
+        "alat": "Flutter, Laravel",
+        "teks": "Marketplace bahan segar dari petani dan nelayan, dibuat untuk Tech League 2026. AI menyiapkan drafnya, manusia yang menyetujui.",
+        "tautan": "https://github.com/wvndy/Tech-League/releases",
+        "label": "Rilis di GitHub",
+        "kecil": "APK untuk Android 7 ke atas"
       }
     ]
   },
