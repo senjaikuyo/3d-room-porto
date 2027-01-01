@@ -15,8 +15,8 @@ export function pasangKomentar(wadah, gagal) {
   const akar = document.documentElement, rumah = new URL(import.meta.env.BASE_URL, location.href).href.split(/[?#]/)[0], b = document.createElement('iframe');
   // Giscus hanya bisa mengambil warna dari alamat https. Saat dicoba di laptop sendiri, pakai warna bawaannya.
   const warna = () => { const m = akar.dataset.waktu === 'malam'; return location.protocol === 'https:' ? `${rumah}giscus/${m ? 'malam' : 'siang'}.css` : m ? 'dark_dimmed' : 'light'; };
-  const muat = () => { b.src = `${ASAL}/id/widget?${new URLSearchParams({ ...REPO, origin: rumah, session: sesi.ambil(), theme: warna(), term: 'Kamar Afif', strict: 1, reactionsEnabled: 0, emitMetadata: 0, inputPosition: 'top', description: 'Komentar pengunjung kamar 3D Afif.', backLink: rumah })}`; };
-  b.title = 'Komentar'; b.allow = 'clipboard-write'; wadah.append(b);
+  const muat = () => { b.src = `${ASAL}/en/widget?${new URLSearchParams({ ...REPO, origin: rumah, session: sesi.ambil(), theme: warna(), term: 'senja folio~', strict: 1, reactionsEnabled: 0, emitMetadata: 0, inputPosition: 'top', description: 'Comments from visitors of senja folio~.', backLink: rumah })}`; };
+  b.title = 'Comments'; b.allow = 'clipboard-write'; wadah.append(b);
   let hidup = false; const lama = setTimeout(() => { if (!hidup) gagal(); }, 15000);
   const ganti = new MutationObserver(() => b.contentWindow?.postMessage({ giscus: { setConfig: { theme: warna() } } }, ASAL)); ganti.observe(akar, { attributeFilter: ['data-waktu'] });
   const dengar = e => {
