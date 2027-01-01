@@ -339,3 +339,23 @@ def pot(x,y,z,r,h,m):
     lathe('potbunga',[(0,0),(r*.74,0),(r*.93,h*.74),(r*1.06,h*.74),(r*1.06,h),(r*.9,h),(r*.86,h*.88),(0,h*.88)],(x,y,z),m,k=28,bev=.012*r/.25); lathe('tanahpot',[(0,h*.84),(r*.88,h*.84),(r*.88,h*.9),(0,h*.92)],(x,y,z),'gelap2',k=24)
 # taman luar
 monstera('monstera_taman',3.45,-2.62,GZ,((-100,.42,.62,.92,-24),(-12,.4,.8,.86,-20),(178,.42,.72,.86,-16),(80,.26,1.05,.76,20),(-48,.12,1.3,.92,-10)))
+# ---------- rak bertema Jepang (1 Jan 2027): kotak pos, daruma, kucing hoki, konsol, bonsai, dan lonceng angin di jendela
+for n,h,r in(('merahJ','#C23B2C',.6),('krem','#F7ECD8',.65),('emasJ','#DDA13A',.55),('navyJ','#34466B',.6),('batangJ','#7A4B32',.8),('hitamJ','#2E2530',.6),('daunJ1','#4F8644',.8),('daunJ2','#74A653',.8),('lumut','#5A7F3E',.9),('pinkJ','#E59A8E',.7),('kaca','#A9CFD6',.35)): mat(n,h,r)
+mat('layarK','#F2B36B',.5,.9); mat('hati','#B8324A',.5,.5)
+def grup(at,deg,s):
+    e=empty(at,(0,0,R(deg))); e.scale=(s,s,s); return e,lambda p:M.LocRotScale(V(at),M.Rotation(R(deg),3,'Z'),V((s,s,s)))@V(p)
+def lengkung(p,n):
+    """Haluskan profil: Catmull-Rom lewat semua titik."""
+    q=[V((*a,0)) for a in p]; q=[2*q[0]-q[1]]+q+[2*q[-1]-q[-2]]; out=[]
+    for i in range(1,len(q)-2):
+        for k in range(n):
+            t=k/n; a,b,c,d=q[i-1:i+3]; v=.5*((2*b)+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3); out.append((max(v.x,0),v.y))
+    return out+[p[-1]]
+def garis(pts,r,m,par,rs=None,u=5,v=1):
+    c=bpy.data.curves.new('garisJ','CURVE'); c.dimensions='3D'; c.bevel_depth=r; c.bevel_resolution=v; c.use_fill_caps=True; c.resolution_u=u; s=c.splines.new('BEZIER'); s.bezier_points.add(len(pts)-1)
+    for i,(b,p) in enumerate(zip(s.bezier_points,pts)): b.co=p; b.handle_left_type=b.handle_right_type='AUTO'; b.radius=rs[i] if rs else 1
+    o=bpy.data.objects.new('garisJ',c); col.objects.link(o); c.materials.append(MAT[m]); o.parent=par; return o
+def bola(r,at,m,s=(1,1,1),rot=(0,0,0),par=None,n=2):
+    me=bpy.data.meshes.new('bolaJ'); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=n,radius=r); bm.to_mesh(me); bm.free(); o=bpy.data.objects.new('bolaJ',me); col.objects.link(o)
+    me.materials.append(MAT[m]); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); o.location=at; o.scale=s; o.rotation_euler=rot; o.parent=par; return o
+TR=SZ+.2
