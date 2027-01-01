@@ -76,3 +76,18 @@ bm=bmesh.new(); bmesh.ops.create_circle(bm,cap_ends=True,segments=64,radius=RAD)
 u=me.uv_layers.new(name='UVMap').data
 for l in me.loops: c=me.vertices[l.vertex_index].co; u[l.index].uv=(c.x/RAD/2+.5,c.y/RAD/2+.5)
 SETS['latar']=[t]; g.hide_render=False
+# ---------- ekspor (posisi tertutup). Normal tidak ikut: cahayanya sudah tercetak.
+if True:
+    only(*[o for s in SETS.values() for o in s]); 
+    keep={}
+    for s in SETS.values():
+        for o in s: keep[o.name]=[m for m in o.data.materials]
+    tmp={s:bpy.data.materials.new('m_'+s) for s in SETS}
+    for i,s in enumerate(SETS): tmp[s].use_nodes=True; tmp[s].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(i/4,0,0,1)
+    cp=[]
+    for s,os_ in SETS.items():
+        for o in os_:
+            c=o.copy(); c.data=o.data.copy(); c.data.materials.clear(); c.data.materials.append(tmp[s]); sc.collection.objects.link(c); nm=o.name; o.name='_'+nm; c.name=nm; cp.append((c,o,nm))
+            for a in [a.name for a in c.data.attributes if a.name in('oco','ornd')]: c.data.attributes.remove(c.data.attributes[a])
+    only(*[c for c,_,_ in cp]); bpy.ops.export_scene.gltf(filepath=OUT+f'/mentah-{MODE}.glb',export_format='GLB',use_selection=True,export_normals=False,export_materials='EXPORT',export_yup=True,export_apply=False,export_animations=False,export_attributes=False)
+    for c,o,nm in cp: O.remove(c); o.name=nm
