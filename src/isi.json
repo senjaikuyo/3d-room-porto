@@ -1,4 +1,17 @@
 {
+  "proyek": {
+    "judul": "Proyek",
+    "daftar": [
+      {
+        "nama": "EyeLens",
+        "alat": "Flutter, Laravel",
+        "teks": "Aplikasi Android untuk orang yang susah membaca tulisan kecil. Arahkan kamera ke teks, lalu aplikasinya membacakan. Tetap jalan tanpa internet.",
+        "tautan": "https://github.com/senjaikuyo/eye_lens/releases",
+        "label": "Rilis di GitHub",
+        "kecil": "APK untuk Android 7 ke atas"
+      }
+    ]
+  },
   "tentang": {
     "judul": "Tentang",
     "paragraf": [
