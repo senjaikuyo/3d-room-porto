@@ -147,3 +147,22 @@ for r in range(2):
         o=mesh('panel',vs,tri); 
         if o.data.polygons[0].normal.y>0: o.data.flip_normals()
         o.data.materials.append(MAT['panel']); o.location=(-2.72+q*ts,Y1,3.2+r*ts)
+# ---------- shelf
+SZ=5.02; box('rak',(6.2,.98,.2),(.12,Y1-.5,SZ),'kayu',.03)
+for x in(-2.1,2.35):
+    box('siku',(.13,.1,.62),(x,Y1-.06,SZ-.64),'panel',.025); box('siku',(.13,.82,.09),(x,Y1-.45,SZ-.09),'panel',.025)
+    tube('siku',[(x,Y1-.1,SZ-.55),(x,Y1-.7,SZ-.09)],.045,'panel')
+top=SZ+.2; x=-2.82; mark('diam'); nb=0
+def book(x,t,h,m,tilt=0):
+    global nb
+    e=empty((x,Y1-.86,top),(0,tilt,0)); d=.7
+    for s in(0,t-.035): box('sampul',(.035,d,h),(s+.0175,d/2,0),m,.01,parent=e)
+    box('punggung',(t,.045,h),(t/2,.0225,0),m,.016,parent=e); box('kertas',(t-.06,d-.07,h-.07),(t/2,d/2+.005,.035),'kertas',.008,parent=e)
+    nb+=1; lm='awan' if m not in('awan','kertas','laci') else 'marun'
+    for z in(.16,.22,h-.24): box('garis',(t*.96,.012,.028),(t/2,-.004,z),lm,.003,parent=e)
+    if t>=.2 and not tilt: box('hias',(.075,.012,.075),(t/2,-.004,h*.55),lm,.003,(0,R(45),0),parent=e)
+    mark(f'buku_{nb:02d}',(x+t/2,Y1-.5,top))
+B=[(.2,1.2,'marun'),(.17,1.2,'marun'),(.22,1.2,'marun'),(.17,1.03,'awan'),(.2,1.03,'awan'),(.24,1.2,'navy'),(.18,1.2,'navy'),(.2,1.03,'biru'),(.17,1.03,'biru'),(.22,.88,'hijau'),(.18,.88,'hijau'),(.2,1.03,'emas')]
+for t,h,m in B: book(x,t,h,m); x+=t+.012
+book(x+.245,.19,1.03,'marun',R(-13))
+GR['_lewat']=[]   # lima barang lama di sini sudah diganti; angka acaknya tetap dipakai supaya serat kayu lain tidak berubah
