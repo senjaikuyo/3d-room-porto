@@ -219,3 +219,7 @@ P_=[(0,-.2*1.28*math.cos(a),.2*.86*math.sin(a)+.0015) for a in[.18+q*.11 for q i
 P_=[(.2*.82*math.sin(a),-.055,.2*.86*.965*math.cos(a)+.0015) for a in[-1.35+q*.18 for q in range(16)]]; tube('garis',P_,.0045,'gelap2',parent=e)
 for q in(-.02,.06): box('sampingM',(.02,.065,.028),(-.158,q,.055),'abu',.008,parent=e)
 mark('mouse',(.8,1.6,D+.035))
+# bin
+bx,by=1.02,2.85
+lathe('sampah',[(0,0),(.27,0),(.3,.03),(.322,.5),(.333,.51),(.334,.55),(.326,.56),(.33,.64),(.33,.66),(.3,.66),(.29,.5),(0,.5)],(bx,by,D),'abu'); mark('sampah',(bx,by,D))
+lathe('sampahT',[(0,.675),(.345,.675),(.345,.86),(.31,.93),(.2,.96),(0,.965)],(bx,by,D),'abu',bev=.0); rbox('ayun',(.36,.3,.02),.09,(bx,by-.02,D+.955),'laci',.008); mark('sampah_tutup',(bx,by+.33,D+.68))
