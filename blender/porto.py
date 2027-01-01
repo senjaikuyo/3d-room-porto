@@ -289,3 +289,51 @@ for i,(t,tl) in enumerate((('Proyek',3),('Tentang',-3),('Kontak',2))):
     c=bpy.data.curves.new('teks','FONT'); c.body=t; c.size=.46; c.align_x='CENTER'; c.align_y='CENTER'; c.extrude=.018; c.bevel_depth=.006; c.bevel_resolution=1; c.resolution_u=4
     if font: c.font=font
     o=bpy.data.objects.new('teks',c); col.objects.link(o); c.materials.append(MAT['huruf']); o.parent=e; o.location=(.1,0,.0); o.rotation_euler=(R(90),0,R(90)); mark(('papan_proyek','papan_tentang','papan_kontak')[i],(PX,PY,3.6-i*.98))
+# ---------- tanaman tambahan (31 Des 2026). Ditaruh paling akhir supaya pola kayu benda lain tidak berubah
+TANAM=set()
+def tulip(n,x,y,isi):
+    for dx,dy,h,m in isi:
+        tube('tangkai',[(x+dx,y+dy,GZ-.05),(x+dx*1.15,y+dy*1.1,GZ+h*.55),(x+dx*1.3,y+dy*1.2,GZ+h)],.035,'daun',True)
+        for i in range(3):
+            a=R(120*i+40*dx*9); ball('kelopak',.17,(x+dx*1.3+.055*math.cos(a),y+dy*1.2+.055*math.sin(a),GZ+h+.12),m,(.78,.52,1.12),(0,.0,a+R(90)))
+        leaf(x+dx*.8,y+dy*.8,h*.72,dx*7+1,.22)
+    mark(n,(x,y,GZ)); TANAM.add(n)
+tulip('tulip_1',.95,-2.95,((-.26,.05,.92,'marun'),(.05,-.12,.72,'emas'),(.3,.1,1.02,'marun')))
+tulip('tulip_2',4.4,-1.75,((-.2,.2,.8,'emas'),(.12,-.08,.98,'marun'),(-.12,-.32,.66,'emas')))
+tulip('tulip_3',-3.05,-3.15,((-.2,.1,.76,'marun'),(.16,-.04,.94,'emas')))
+def semak(n,x,y,isi):
+    for dx,dy,z,r in isi:
+        me=bpy.data.meshes.new('semak'); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=2,radius=r)
+        for v in bm.verts: q=v.co.normalized(); v.co*=1+.035*math.sin(q.x*7+dx*9)*math.sin(q.y*6+q.z*5)
+        bm.to_mesh(me); bm.free(); o=bpy.data.objects.new('semak',me); col.objects.link(o); o.location=(x+dx,y+dy,GZ+z); o.data.materials.append(MAT['hijau']); o.data.polygons.foreach_set('use_smooth',[True]*len(me.polygons))
+    mark(n,(x,y,GZ)); TANAM.add(n)
+semak('semak_1',-4.95,-1.55,((0,0,.36,.52),(.38,-.34,.24,.36),(-.1,-.5,.2,.3)))
+semak('semak_2',4.62,2.75,((0,0,.34,.46),(.06,-.46,.24,.34),(-.05,.42,.22,.32)))
+for x,y,h,az,l in((-.05,-3.5,.62,.9,.18),(.15,-3.62,.48,1.9,.2),(-.2,-3.66,.42,0,.2)): leaf(x,y,h,az,l)
+mark('daun_4',(0,-3.6,GZ)); TANAM.add('daun_4')
+mat('daunM','#4F8443',.75); mat('tulangM','#8DB26A',.75)
+def bilah(s):
+    """Daun monstera: jantung lebar dengan belahan membulat, melengkung ke bawah di ujung."""
+    N=80; out=[]
+    for i in range(N):
+        a=2*math.pi*i/N; k=abs((a+math.pi)%(2*math.pi)-math.pi)   # 0 = ujung daun
+        r=.52*(1+.12*math.exp(-(k/.3)**2)+.16*math.exp(-((k-2.4)/.5)**2)-.46*math.exp(-((k-math.pi)/.24)**2))
+        for c,dp in((.66,.50),(1.2,.58),(1.74,.52)): r*=1-dp*math.exp(-(abs(k-c)/.075)**2.6)
+        out.append(V((r*math.sin(a)*.98,.5+r*math.cos(a))))
+    ins=[V((x,y)) for y in(.22,.4,.58,.76,.9) for x in(-.2,0,.2) if not(y>.85 and x)]
+    v2,_,tri,*_=geometry.delaunay_2d_cdt(out+ins,[],[list(range(N))],1,1e-5)
+    f=lambda x,y:.16*abs(x)**1.3-.30*max(0,y-.25)**2
+    return [(p.x*s,p.y*s,f(p.x,p.y)*s) for p in v2],tri,f
+def monstera(n,x,y,z0,isi,mulai=.05,tebal=.045,piv=None):
+    """isi: (arah derajat, jauh, tinggi pangkal daun, besar daun, dongak derajat)"""
+    for az,far,hi,s,dg_ in isi:
+        a=R(az); d=V((math.cos(a),math.sin(a),0)); o0=V((x,y,z0)); q=o0+d*far+V((0,0,hi))
+        tube('tangkai',[o0+d*mulai,o0+d*far*.45+V((0,0,hi*.62)),q],.028+.012*s,'tulangM',True)
+        vs,tri,f=bilah(s); o=mesh('monstera',vs,tri)
+        if sum(p.normal.z for p in o.data.polygons)<0: o.data.flip_normals()
+        o.data.materials.append(MAT['daunM']); o.data.polygons.foreach_set('use_smooth',[True]*len(tri)); m=o.modifiers.new('s','SOLIDIFY'); m.thickness=tebal*s**.5; m.offset=0
+        rot=(M.Rotation(a-math.pi/2,4,'Z')@M.Rotation(R(dg_),4,'X')).to_euler(); o.location=q-d*.03*s; o.rotation_euler=rot
+        k=tube('tulangD',[(0,yy*s,f(0,yy)*s+.022*s**.5) for yy in(.08,.3,.5,.7,.86,.98)],.016*s+.004,'tulangM'); k.location=o.location; k.rotation_euler=rot
+    mark(n,piv or (x,y,z0)); TANAM.add(n)
+def pot(x,y,z,r,h,m):
+    lathe('potbunga',[(0,0),(r*.74,0),(r*.93,h*.74),(r*1.06,h*.74),(r*1.06,h),(r*.9,h),(r*.86,h*.88),(0,h*.88)],(x,y,z),m,k=28,bev=.012*r/.25); lathe('tanahpot',[(0,h*.84),(r*.88,h*.84),(r*.88,h*.9),(0,h*.92)],(x,y,z),'gelap2',k=24)
