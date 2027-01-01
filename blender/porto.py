@@ -280,3 +280,12 @@ for x,y,h,az,l in((-1.6,-2.6,1.2,.6,.1),(-1.35,-2.75,.85,1.3,.2),(-1.75,-2.9,.65
 mark('daun_1',(-1.55,-2.75,GZ))
 for x,y,h,az,l in((4.35,.25,1.1,.9,.1),(4.5,.55,.8,1.6,.2),(4.35,.8,.6,.2,.2)): leaf(x,y,h,az,l)
 mark('daun_2',(4.4,.5,GZ))
+# ---------- signpost, parallel to the left wall
+PX,PY=-3.85,-2.85
+box('tiang',(.24,.24,5.5),(PX,PY,GZ-.1),'kayuZ',.06)
+F=next((p for p in('C:/Windows/Fonts/ARLRDBD.TTF','C:/Windows/Fonts/segoeuib.ttf') if os.path.exists(p)),None); font=bpy.data.fonts.load(F) if F else None
+for i,(t,tl) in enumerate((('Proyek',3),('Tentang',-3),('Kontak',2))):
+    mark('diam'); e=empty((PX+.2,PY,3.6-i*.98),(R(tl),0,0)); box('papanN',(.16,1.95,.74),(0,0,-.37),'kayuY',.05,parent=e)
+    c=bpy.data.curves.new('teks','FONT'); c.body=t; c.size=.46; c.align_x='CENTER'; c.align_y='CENTER'; c.extrude=.018; c.bevel_depth=.006; c.bevel_resolution=1; c.resolution_u=4
+    if font: c.font=font
+    o=bpy.data.objects.new('teks',c); col.objects.link(o); c.materials.append(MAT['huruf']); o.parent=e; o.location=(.1,0,.0); o.rotation_euler=(R(90),0,R(90)); mark(('papan_proyek','papan_tentang','papan_kontak')[i],(PX,PY,3.6-i*.98))
