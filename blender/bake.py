@@ -43,3 +43,36 @@ for s in('kamar','meja'):
             if not any(n.dot(k-c[0])>-.02*(k-c[0]).length for k in cams): dead.append(f)
         cut+=len(dead); bmesh.ops.delete(bm,geom=dead,context='FACES'); bm.to_mesh(o.data); bm.free()
 print('BUANG',cut)
+# ---------- UV
+W={'ruang':1.0,'area_meja':1.35,'keyboard':1.25,'laptop':1.25,'lampu':.75,'kursi_atas':1.1,'papan_proyek':1.7,'papan_tentang':1.7,'papan_kontak':1.7,'mouse':1.4,'daruma':1.15,'kucing':1.15,'konsol':1.25,'kotak_pos':1.2}
+for s in('kamar','meja'):
+    os_=SETS[s]
+    for o in os_:
+        while o.data.uv_layers: o.data.uv_layers.remove(o.data.uv_layers[0])
+        o.data.uv_layers.new(name='UVMap')
+    only(*os_); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT')
+    bpy.ops.uv.smart_project(angle_limit=R(62),island_margin=.0,area_weight=.3,scale_to_bounds=False); bpy.ops.object.mode_set(mode='OBJECT')
+    # samakan kerapatan antar benda, lalu beri bobot
+    for o in os_:
+        me=o.data; uv=me.uv_layers[0].data; a3=sum(p.area for p in me.polygons); a2=0
+        for p in me.polygons:
+            q=[uv[i].uv for i in p.loop_indices]; a2+=abs(sum(q[i].x*q[(i+1)%len(q)].y-q[(i+1)%len(q)].x*q[i].y for i in range(len(q))))/2
+        k=math.sqrt(a3/max(a2,1e-9))*.02*W.get(o.name,1)
+        big=o.name=='ruang'; idx=me.materials.find('rumput') if big else -1
+        low={me.materials.find(n) for n in('rumput','alas')} if big else set()
+        for p in me.polygons:
+            f=k*(.55 if p.material_index in low else 1)
+            for i in p.loop_indices: uv[i].uv*=f
+    only(*os_); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT')
+    bpy.ops.uv.pack_islands(margin=.0011,rotate=True,scale=True,shape_method='AABB'); bpy.ops.object.mode_set(mode='OBJECT')
+    tot=0
+    for o in os_:
+        uv=o.data.uv_layers[0].data
+        for p in o.data.polygons:
+            q=[uv[i].uv for i in p.loop_indices]; tot+=abs(sum(q[i].x*q[(i+1)%len(q)].y-q[(i+1)%len(q)].x*q[i].y for i in range(len(q))))/2
+    print('UV',s,'terpakai',round(tot,3))
+RAD=15
+bm=bmesh.new(); bmesh.ops.create_circle(bm,cap_ends=True,segments=64,radius=RAD); me=bpy.data.meshes.new('tanah'); bm.to_mesh(me); bm.free(); t=O.new('tanah',me); sc.collection.objects.link(t); t.location=(-.2,.8,z+.002); t.data.materials.append(bpy.data.materials['latar'])
+u=me.uv_layers.new(name='UVMap').data
+for l in me.loops: c=me.vertices[l.vertex_index].co; u[l.index].uv=(c.x/RAD/2+.5,c.y/RAD/2+.5)
+SETS['latar']=[t]; g.hide_render=False
