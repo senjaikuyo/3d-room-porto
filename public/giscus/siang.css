@@ -99,8 +99,8 @@ main .gsc-loading-image {
 }
 
 /* Warna dan huruf kamar. */
-@font-face { font-family: Nunito; font-weight: 400; font-display: swap; src: url(nunito-400.woff2) format("woff2"); }
-@font-face { font-family: Nunito; font-weight: 700; font-display: swap; src: url(nunito-700.woff2) format("woff2"); }
-main, main button, main textarea, main input { font-family: Nunito, "Segoe UI", sans-serif; }
+@font-face { font-family: Mali; font-weight: 500; font-display: swap; src: url(mali-500.woff2) format("woff2"); }
+@font-face { font-family: Mali; font-weight: 700; font-display: swap; src: url(mali-700.woff2) format("woff2"); }
+main, main button, main textarea, main input { font-family: Mali, "Segoe UI", sans-serif; }
 main { font-size: 15px; --color-fg-default: #3B2A2A; --color-fg-muted: #6E5148; --color-fg-subtle: #6E5148; --color-canvas-default: #FFF4E6; --color-canvas-overlay: #FFF4E6; --color-canvas-inset: #FFFAF2; --color-canvas-subtle: #FBE9D0; --color-border-default: #C9A07F; --color-border-muted: #C9A07F; --color-accent-fg: #6B2F3C; --color-accent-emphasis: #C9A07F; --color-btn-text: #6B2F3C; --color-btn-bg: #F0CFA0; --color-btn-border: #C9A07F; --color-btn-hover-bg: #E8BF86; --color-btn-hover-border: #C9A07F; --color-btn-active-bg: #E8BF86; --color-btn-active-border: #C9A07F; --color-btn-selected-bg: #E8BF86; --color-btn-primary-text: #6B2F3C; --color-btn-primary-bg: #F0CFA0; --color-btn-primary-border: #C9A07F; --color-btn-primary-hover-bg: #E8BF86; --color-btn-primary-hover-border: #C9A07F; --color-btn-primary-selected-bg: #E8BF86; --color-btn-primary-disabled-text: #6E5148; --color-btn-primary-disabled-bg: #FBE9D0; --color-btn-primary-disabled-border: #C9A07F; --color-segmented-control-bg: #FBE9D0; --color-segmented-control-button-bg: #FFF4E6; --color-segmented-control-button-selected-border: #C9A07F; }
 main .gsc-loading-image { background-image: none; }
