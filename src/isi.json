@@ -82,6 +82,35 @@
       }
     ]
   },
+  "kontak": {
+    "judul": "Kontak",
+    "ikon": [
+      {
+        "nama": "LinkedIn",
+        "ikon": "linkedin",
+        "url": "https://www.linkedin.com/in/afif-hamzah-siregar-863288345/"
+      },
+      {
+        "nama": "GitHub",
+        "ikon": "github",
+        "url": "https://github.com/senjaikuyo"
+      },
+      {
+        "nama": "Instagram",
+        "ikon": "instagram",
+        "url": "https://www.instagram.com/affhmzh_/"
+      }
+    ]
+  },
+  "menu": {
+    "judul": "Menu",
+    "pilihan": [
+      "proyek",
+      "tentang",
+      "skill",
+      "kontak"
+    ]
+  },
   "inside": {
     "judul": "Inside Co",
     "kartu": "Inside Co"
