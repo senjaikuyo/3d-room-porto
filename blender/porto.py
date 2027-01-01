@@ -359,3 +359,10 @@ def bola(r,at,m,s=(1,1,1),rot=(0,0,0),par=None,n=2):
     me=bpy.data.meshes.new('bolaJ'); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=n,radius=r); bm.to_mesh(me); bm.free(); o=bpy.data.objects.new('bolaJ',me); col.objects.link(o)
     me.materials.append(MAT[m]); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); o.location=at; o.scale=s; o.rotation_euler=rot; o.parent=par; return o
 TR=SZ+.2
+# kotak pos + surat yang keluar dari celahnya
+g,W=grup((.56,2.80,TR),26,.88)
+lathe('kaki',[(0,0),(.25,0),(.25,.09),(0,.09)],(0,0,0),'hitamJ',k=32,bev=.018,parent=g); lathe('tabung',[(0,.08),(.2,.08),(.2,.72),(0,.72)],(0,0,0),'merahJ',k=32,bev=.01,parent=g)
+lathe('topi',[(0,.7)]+lengkung([(.235,.7),(.258,.735),(.24,.79),(.16,.855),(.06,.89),(0,.895)],3),(0,0,0),'merahJ',k=32,parent=g); bola(.03,(0,0,.91),'merahJ',par=g,n=2)
+box('bibir',(.235,.07,.08),(0,-.185,.56),'merahJ',.02,parent=g); box('celah',(.175,.02,.03),(0,-.215,.585),'hitamJ',.005,parent=g); rbox('plat',(.2,.2,.04),.025,(0,-.17,.36),'krem',.008,(R(90),0,0),parent=g)
+for s,z in(((.11,.016,.018),.406),((.11,.016,.018),.369),((.02,.016,.08),.294)): box('pos',s,(0,-.213,z),'merahJ',.002,seg=1,parent=g)
+mark('kotak_pos',(.56,2.80,TR)); box('surat',(.145,.2,.012),(0,-.1,.594),'krem',.003,seg=1,parent=g); bola(.02,(0,-.15,.607),'merahJ',(1,1,.3),par=g,n=1); mark('surat',W((0,-.1,.6)))
