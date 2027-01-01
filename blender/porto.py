@@ -258,3 +258,25 @@ for i in range(5):
     a=R(72*i+18); c_,s_=math.cos(a),math.sin(a); tube('kakiK',[(0,0,.6),(c_*.4,s_*.4,.56),(c_*.78,s_*.78,.36)],.085,'gelap2',True,parent=e)
     lathe('roda',[(0,-.09),(.15,-.09),(.15,.09),(0,.09)],(c_*.8,s_*.8,.18),'gelap',(R(90),0,a+R(30)),28,.035,parent=e)
 mark('diam')
+# ---------- garden
+GZ=-1.28; o=lathe('taman',[(0,0),(6.55,0),(6.7,.09),(6.62,.24),(6.3,.3),(0,.3)],(cx,cy,GZ-.3),'rumput',k=80,bev=.05); o.scale=(.87,.79,1); o.location.x-=.35; o.location.y-=.2
+def rock(x,y,s,seed):
+    me=bpy.data.meshes.new('batu'); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=2,radius=1); rnd=random.Random(seed)
+    of=[(V((rnd.uniform(-1,1),rnd.uniform(-1,1),rnd.uniform(-1,1))).normalized(),rnd.uniform(-.16,.2)) for _ in range(7)]
+    for v in bm.verts: v.co*=1+sum(k*max(0,v.co.normalized().dot(d))**2 for d,k in of)
+    bm.to_mesh(me); bm.free(); o=bpy.data.objects.new('batu',me); col.objects.link(o); o.location=(x,y,GZ+s*.18); o.scale=(s,s*.8,s*.52); o.rotation_euler=(0,0,rnd.uniform(0,3)); o.data.materials.append(MAT['batu']); o.data.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); m=o.modifiers.new('s','SUBSURF'); m.levels=m.render_levels=1
+def leaf(x,y,h,az,lean):
+    vs=[];fs=[]; nu,nv=8,14
+    for j in range(nv+1):
+        t=j/nv; wd=.2*h*math.sin(math.pi*min(1,t*.93+.05))**.8*(1-t*.25)
+        for i in range(nu+1): q=i/nu*2-1; vs.append((q*wd,.28*wd*q*q+lean*h*t*t,h*t))
+    for j in range(nv):
+        for i in range(nu): k=j*(nu+1)+i; fs.append((k,k+1,k+nu+2,k+nu+1))
+    o=mesh('daun',vs,fs); o.data.materials.append(MAT['daun']); o.data.polygons.foreach_set('use_smooth',[True]*len(fs)); s=o.modifiers.new('s','SOLIDIFY'); s.thickness=.07; s.offset=0; b=o.modifiers.new('b','BEVEL'); b.width=.025; b.segments=2
+    o.location=(x,y,GZ-.05); o.rotation_euler=(0,0,az)
+mark('diam')
+for q in((-2.35,-2.75,.5,1),(-.5,-2.75,.36,2),(4.5,-.5,.5,3),(4.5,1.5,.38,4),(2.05,-3.2,.44,5)): rock(*q); mark(f'batu_{q[3]}',(q[0],q[1],GZ))
+for x,y,h,az,l in((-1.6,-2.6,1.2,.6,.1),(-1.35,-2.75,.85,1.3,.2),(-1.75,-2.9,.65,-.2,.2)): leaf(x,y,h,az,l)
+mark('daun_1',(-1.55,-2.75,GZ))
+for x,y,h,az,l in((4.35,.25,1.1,.9,.1),(4.5,.55,.8,1.6,.2),(4.35,.8,.6,.2,.2)): leaf(x,y,h,az,l)
+mark('daun_2',(4.4,.5,GZ))
