@@ -27,6 +27,13 @@
         "kecil": "expo.polibatam.ac.id"
       },
       {
+        "nama": "Acer Control Center for Linux",
+        "alat": "Python, QML",
+        "teks": "Control Center laptop Acer, dibuat ulang untuk Linux. Bisa memantau suhu, mengatur kipas, lampu keyboard, dan batas isi baterai. Belum diuji di laptop sungguhan.",
+        "tautan": "https://github.com/senjaikuyo/control-center-acer",
+        "label": "Lihat di GitHub"
+      },
+      {
         "nama": "Inside Co",
         "alat": "Game PC",
         "teks": "Kamu jadi CEO perusahaan oksigen yang mewarisi utang 10 juta dolar. Kerja jujur atau cari jalan pintas, asal tidak ketahuan asistenmu.",
