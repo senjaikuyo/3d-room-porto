@@ -444,3 +444,34 @@ wd=bpy.data.worlds.new('w'); sc.world=wd; wd.use_nodes=True; nt=wd.node_tree; sk
 bg=nt.nodes['Background']; nt.links.new(sky.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=.5
 mark('latar')
 l=bpy.data.lights.new('meja','AREA'); l.shape='RECTANGLE'; l.size=1.5; l.size_y=.14; l.energy=22; l.color=(1,.72,.4); lo=bpy.data.objects.new('meja',l); col.objects.link(lo); bpy.context.view_layer.update(); lo.matrix_world=bar.matrix_world@M.Translation((0,0,-.08))
+# ---------- flatten: every piece becomes a plain mesh with its own procedural coordinates, then one object per group
+dg=bpy.context.evaluated_depsgraph_get(); made={}; RT=random.Random(5)
+for g,os_ in GR.items():
+    if g=='_lewat': [random.random() for _ in range(12)]; continue
+    parts=[]
+    for o in os_:
+        me=bpy.data.meshes.new_from_object(o.evaluated_get(dg),preserve_all_data_layers=True,depsgraph=dg); n=len(me.vertices)
+        if n==0: continue
+        if 'oco' not in me.attributes:
+            a=me.attributes.new('oco','FLOAT_VECTOR','POINT'); a.data.foreach_set('vector',[k for v in me.vertices for k in v.co])
+        r=(RT if g in TANAM else random).random()*9; a=me.attributes.new('ornd','FLOAT_VECTOR','POINT'); a.data.foreach_set('vector',[r]*(3*n))
+        for q in list(me.uv_layers): me.uv_layers.remove(q)
+        p=bpy.data.objects.new('p',me); p.matrix_world=o.matrix_world.copy(); parts.append(p)
+    made[g]=parts
+for o in [o for o in bpy.data.objects if o.type!='LIGHT' and not any(o in p for p in made.values())]: bpy.data.objects.remove(o)
+for g,parts in made.items():
+    bpy.ops.object.select_all(action='DESELECT')
+    for p in parts: col.objects.link(p); p.select_set(True)
+    bpy.context.view_layer.objects.active=parts[0]; bpy.ops.object.transform_apply(location=True,rotation=True,scale=True); bpy.ops.object.join() if len(parts)>1 else None
+    o=bpy.context.view_layer.objects.active; o.name=g; o.data.name=g; p=PIV.get(g,V((0,0,0))); o.data.transform(M.Translation(-p)); o.location=p
+lp=bpy.data.objects['laptop']; bm=bmesh.new(); bm.from_mesh(lp.data); nm=[m.name if m else '' for m in lp.data.materials]; bmesh.ops.delete(bm,geom=[f for f in bm.faces if nm[f.material_index] in('t1','t2','t3')],context='FACES'); bm.to_mesh(lp.data); bm.free()
+print('SEGITIGA',sum(len(p.vertices)-2 for o in bpy.data.objects if o.type=='MESH' for p in o.data.polygons)); print('GRUP',{o.name:sum(len(p.vertices)-2 for p in o.data.polygons) for o in bpy.data.objects if o.type=='MESH'})
+def cam(name,tgt,az,elv,dist,fov):
+    c=bpy.data.cameras.new(name); c.sensor_fit='VERTICAL'; c.angle=R(fov); o=bpy.data.objects.new(name,c); col.objects.link(o)
+    d=V((math.cos(R(elv))*math.cos(R(az)),math.cos(R(elv))*math.sin(R(az)),math.sin(R(elv)))); o.location=V(tgt)+d*dist; o.rotation_euler=(-d).to_track_quat('-Z','Y').to_euler(); return o
+C={'full':cam('full',(-.3,.3,2.3),-45,21,24.5,29.5),'dekat':cam('dekat',(-.3,2.4,3.75),-58,24,11.5,28),'rak':cam('rak',(1.75,2.8,5.1),-48,16,7.4,24),'jendela':cam('jendela',(-3.2,.5,5),-40,14,7.5,24)}
+sc.render.engine='CYCLES'; p=bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type='OPTIX'; p.get_devices()
+for d in p.devices: d.use=d.type=='OPTIX'
+sc.cycles.device='GPU'; sc.cycles.samples=48; sc.cycles.use_denoising=True; sc.cycles.denoiser='OPENIMAGEDENOISE'
+sc.view_settings.view_transform='AgX'; sc.render.image_settings.file_format='PNG'; sc.render.use_persistent_data=True
+bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=OUT)
