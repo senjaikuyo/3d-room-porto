@@ -24,6 +24,11 @@
         "teks": "Kamu jadi CEO perusahaan oksigen yang mewarisi utang 10 juta dolar. Kerja jujur atau cari jalan pintas, asal tidak ketahuan asistenmu.",
         "tautan": "https://farsight-studio.itch.io/inside-co",
         "label": "Mainkan di itch.io"
+      },
+      {
+        "nama": "takkenal",
+        "alat": "Laravel",
+        "teks": "Web untuk mengobrol atau menelepon orang yang belum kamu kenal. Tanpa akun, langsung pakai. Masih tahap uji."
       }
     ]
   },
