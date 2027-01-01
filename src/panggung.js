@@ -97,7 +97,7 @@ export async function siapkan({ kanvas, muat, waktu, lagu, kemajuan }) {
     const pendaratan = gsap.to(q, { s: 0, duration: 2.6, delay: 0.9, ease: 'power3.out', onUpdate: jauh }).then(() => { removeEventListener('resize', ubah); keadaan.terbang = false; kendali.enabled = true; minta(); });
     await datang;
     sepi = true; if (window.porto) window.porto.mulai = true; minta();
-    laptop.siapkan(); senggang().then(() => { const t = pasangTuts(kamar.benda.keyboard, minta); if (window.porto) window.porto.tuts = t; });
+    laptop.siapkan(); senggang().then(() => { const t = pasangTuts({ keyboard: kamar.benda.keyboard, kanvas, kamera, cari: sentuh.cari, minta }); if (window.porto) window.porto.tuts = t; });
     if (aplikasi) { tujuan = aplikasi; await pendaratan; sentuh.tekan('laptop'); }
   }
   return { mulai };

@@ -11,8 +11,7 @@ const buku = kali(13, 'buku_', i => String(i).padStart(2, '0')), batu = kali(5, 
 
 // besar = seberapa membesar, geser/miring = gerak tambahan saat diarahkan, aksi = saat ditekan
 const DAFTAR = {
-  laptop: { besar: 1.12, aksi: 'proyek' }, keyboard: { besar: 1.12, aksi: 'skill' },
-  mouse: { besar: 1.35, aksi: 'mouse' }, lampu: { besar: 1.05, aksi: 'waktu' },
+  laptop: { besar: 1.12, aksi: 'proyek' }, mouse: { besar: 1.35, aksi: 'mouse' }, lampu: { besar: 1.05, aksi: 'waktu' },
   gorden_1: { besar: 1.05, aksi: 'waktu' }, gorden_2: { besar: 1.05, aksi: 'waktu' },
   sampah: { besar: 1.12, aksi: 'sampah' }, kotak_pos: { besar: 1.16, aksi: 'pos' }, daruma: { besar: 1.16, aksi: 'daruma' }, kucing: { besar: 1.14, aksi: 'kucing' },
   konsol: { besar: 1.18, aksi: 'konsol' }, bonsai: { besar: 1.1, aksi: 'bonsai' }, lonceng: { besar: 1.16, aksi: 'lonceng' },
@@ -35,9 +34,11 @@ const HALANG = [
 ];
 
 export function buatSentuh({ kanvas, kamera, benda, diam, tahap, minta, aksiLuar }) {
-  const sasaran = [], status = {};
+  const sasaran = [], status = {}, jala = g => { const a = []; g.updateMatrixWorld(true); g.traverse(o => o.isMesh && a.push(o)); return a; };
+  // Keyboard tidak membesar saat diarahkan, karena yang ditekan tutsnya satu per satu (lihat tuts.js).
+  sasaran.push(bentuk('keyboard', jala(benda.keyboard)));
   for (const [nama, atur] of Object.entries(DAFTAR)) {
-    const g = benda[nama], meshes = []; g.updateMatrixWorld(true); g.traverse(o => o.isMesh && meshes.push(o));
+    const g = benda[nama], meshes = jala(g);
     sasaran.push(bentuk(nama, meshes));
     // Laci punya bentuk kedua di posisi terbuka, jadi bisa ditutup dari lubangnya maupun dari mukanya.
     const maju = atur.aksi === 'laci' ? bentuk(nama, meshes, 0.85) : null;
@@ -57,6 +58,7 @@ export function buatSentuh({ kanvas, kamera, benda, diam, tahap, minta, aksiLuar
 
   let aktif = null, sibuk = false;
   function arahkan(nama) {
+    if (!status[nama]) nama = null;
     if (nama === aktif) return;
     if (aktif) { const s = status[aktif]; gerak(s, false); }
     aktif = nama;
@@ -171,7 +173,7 @@ export function buatSentuh({ kanvas, kamera, benda, diam, tahap, minta, aksiLuar
       const g = benda[n] ?? diam[n]; if (!g) continue; const y = g.position.y, besar = n === 'ruang' || n === 'area_meja', tinggi = besar ? 0.9 : 1.1, k = besar ? 0.35 : KENYAL[n] ?? 1;
       g.matrixAutoUpdate = true; g.visible = false; g.scale.setScalar(0.001);
       const p = { t: 0 }, L = besar ? 0.95 : 0.85;
-      tl.to(p, { t: 1, duration: L, ease: 'none', onStart() { g.visible = true; if (!besar) suara.bunyi('sentuh'); }, onUpdate() {
+      tl.to(p, { t: 1, duration: L, ease: 'none', onStart() { g.visible = true; }, onUpdate() {
         const s = p.t * L, j = Math.min(1, s / 0.26), jatuh = 1 - j * j, e = s - 0.26, h = e > 0 ? k * 0.13 * Math.exp(-e * 7.5) * Math.sin(e * 18) : -0.05 * k * j, z = Math.min(1, s / 0.18);
         g.position.y = y + tinggi * jatuh; g.scale.set(z * (1 + h * 0.5), z * (1 - h), z * (1 + h * 0.5)); const terang = Math.min(1, Math.max(0, (s - 0.14) / 0.24)); tahap.tiba?.(n, terang); if (ANAK[n]) tahap.tiba?.(ANAK[n], terang);
         if (p.t === 1) { g.scale.setScalar(1); g.position.y = y; }
