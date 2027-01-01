@@ -1,0 +1,9 @@
+node_modules
+dist
+hasil-uji
+*.blend1
+pratinjau*
+__pycache__
+foto-layar
+foto-karya
+deploy/tujuan.txt

@@ -1,0 +1,27 @@
+{
+  "name": "porto-kamar",
+  "version": "3.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vite build && node tests/mulai.mjs && node tests/interaksi.mjs && node tests/interaksi.mjs hp && node tests/laptop.mjs && node tests/komentar.mjs && node tests/tampilan.mjs && node tests/sinar.mjs && node tests/iseng.mjs && node tests/lepas.mjs && node tests/animasi.mjs",
+    "foto": "node alat-foto.mjs",
+    "deploy": "vite build && node deploy/pasang.mjs",
+    "deploy:mundur": "node deploy/pasang.mjs mundur"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource/baloo-2": "^6.0.2",
+    "@fontsource/nunito": "^6.0.2",
+    "gsap": "^3.15.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.6"
+  },
+  "private": true
+}
