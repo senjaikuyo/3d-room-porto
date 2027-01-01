@@ -29,6 +29,11 @@
         "nama": "takkenal",
         "alat": "Laravel",
         "teks": "Web untuk mengobrol atau menelepon orang yang belum kamu kenal. Tanpa akun, langsung pakai. Masih tahap uji."
+      },
+      {
+        "nama": "V-EX",
+        "alat": "Next.js, React, Three.js",
+        "teks": "Pameran virtual 3D, proyek kuliah di Politeknik Negeri Batam."
       }
     ]
   },
