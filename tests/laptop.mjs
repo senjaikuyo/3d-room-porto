@@ -6,6 +6,8 @@ const masuk = async (p, lewat = 'laptop') => { p.evaluate(n => { porto.sentuh.te
 const pulang = async p => { await p.waitForFunction(() => !document.querySelector('#os') && porto.kendali.enabled, null, { timeout: 7000 }); };
 const APP = ['proyek', 'inside', 'tentang', 'kontak', 'komentar', 'catatan', 'terminal', 'setelan'], NAMA = { proyek: 'Proyek', inside: 'Inside Co', tentang: 'Tentang', kontak: 'Kontak', komentar: 'Komentar', catatan: 'Catatan', terminal: 'Terminal', setelan: 'Setelan' };
 const kotak = (p, s) => p.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; }, s);
+// tulisan tidak keluar dari tombolnya, dan tombol yang berurutan tidak saling menimpa
+const renggang = (p, s) => p.$$eval(s, a => a.every((e, i) => { const r = document.createRange(); r.selectNodeContents(e); const t = r.getBoundingClientRect(), k = e.getBoundingClientRect(), b = a[i + 1]?.getBoundingClientRect(); return t.top >= k.top - 1 && t.bottom <= k.bottom + 1 && (!b || b.top >= k.bottom - 1 || b.left >= k.right - 1); }));
 // tidak ada isi yang melebar, dan jendela tetap di dalam laptop
 const rapi = (p, n) => p.evaluate(n => { const o = document.querySelector('#os').getBoundingClientRect(), j = document.querySelector(`.j-${n}`), r = j.getBoundingClientRect(), b = j.querySelector('.badan'); return b.scrollWidth <= b.clientWidth + 1 && r.left >= o.left - 1 && r.right <= o.right + 1 && r.top >= o.top - 1 && r.bottom <= o.bottom - 49; }, n);
 
@@ -14,7 +16,9 @@ async function besar() {
     await siap(p); const asal = await p.evaluate(() => porto.kamera.position.toArray());
     await masuk(p); ok('fokus masuk ke laptop', await p.evaluate(() => document.querySelector('#os').contains(document.activeElement))); ok('tombol kamar tidak terjangkau', await p.evaluate(() => document.querySelector('#alat').inert));
     await p.screenshot({ path: `${S}/laptop-proyek.png` });
-    for (const b of ['JALA', 'V-EX+', 'Acer Control Center for Linux', 'Inside Co', 'takkenal', 'V-EX', 'EyeLens']) { await p.click(`.berkas nav button:text-is("${b}")`); ok(`proyek ${b}`, await p.textContent('.berkas h2') === b && await rapi(p, 'proyek')); }
+    for (const b of ['JALA', 'V-EX+', 'Acer Control', 'Inside Co', 'takkenal', 'V-EX', 'EyeLens']) { await p.click(`.berkas nav button:text-is("${b}")`); ok(`proyek ${b}`, await p.textContent('.berkas h2') === b && await rapi(p, 'proyek')); }
+    // jendela pendek dan nama panjang: dulu namanya saling menimpa
+    ok('nama proyek tidak bertabrakan', await renggang(p, '.berkas nav button')); await p.evaluate(() => { const j = document.querySelector('.j-proyek'), b = j.querySelectorAll('.berkas nav button')[3]; j.style.height = '300px'; b.dataset.asli = b.textContent; b.textContent = 'Nama proyek yang sengaja dibuat sangat panjang sekali'; }); ok('nama panjang di jendela pendek tidak bertabrakan', await renggang(p, '.berkas nav button')); await p.evaluate(() => { const j = document.querySelector('.j-proyek'), b = j.querySelectorAll('.berkas nav button')[3]; j.style.height = ''; b.textContent = b.dataset.asli; });
     // geser, ubah ukuran, penuhkan, kecilkan
     const a = await kotak(p, '.j-proyek'); await p.mouse.move(a.x + 200, a.y + 20); await p.mouse.down(); await p.mouse.move(a.x + 290, a.y + 75, { steps: 5 }); await p.mouse.up(); const b = await kotak(p, '.j-proyek'); ok('jendela bisa digeser', Math.abs(b.x - a.x - 90) < 3 && Math.abs(b.y - a.y - 55) < 3, JSON.stringify([a, b]));
     await p.mouse.move(b.x + b.w - 9, b.y + b.h - 9); await p.mouse.down(); await p.mouse.move(b.x + b.w - 109, b.y + b.h - 69, { steps: 5 }); await p.mouse.up(); const c = await kotak(p, '.j-proyek'); ok('ukuran jendela bisa diubah', Math.abs(b.w - c.w - 100) < 4 && Math.abs(b.h - c.h - 60) < 4, JSON.stringify([b, c]));
@@ -54,7 +58,7 @@ async function kartu() {
 }
 async function hp(nama, l, t) {
   const { p, galat, tutup } = await buka({ viewport: { width: l, height: t }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }); try {
-    await siap(p); await masuk(p); await p.screenshot({ path: `${S}/${nama}-proyek.png` }); ok(`${nama}: proyek rapi`, await rapi(p, 'proyek')); await p.tap('.j-proyek [aria-label^="Tutup"]'); await p.waitForTimeout(250); await p.screenshot({ path: `${S}/${nama}-desktop.png` });
+    await siap(p); await masuk(p); await p.screenshot({ path: `${S}/${nama}-proyek.png` }); ok(`${nama}: proyek rapi`, await rapi(p, 'proyek') && await renggang(p, '.berkas nav button')); await p.tap('.j-proyek [aria-label^="Tutup"]'); await p.waitForTimeout(250); await p.screenshot({ path: `${S}/${nama}-desktop.png` });
     for (const n of APP) { await p.tap(`.ikon button:has-text("${NAMA[n]}")`); await p.waitForTimeout(300); ok(`${nama}: ${n} rapi`, await rapi(p, n)); if (n === 'inside' || n === 'terminal' || n === 'setelan') await p.screenshot({ path: `${S}/${nama}-${n}.png` }); ok(`${nama}: ${n} tidak memunculkan papan ketik`, await p.evaluate(() => !/INPUT|TEXTAREA/.test(document.activeElement.tagName))); await p.tap(`.j-${n} [aria-label^="Tutup"]`); await p.waitForTimeout(220); }
     await p.tap('.pulang'); await pulang(p); p.evaluate(() => { porto.sentuh.tekan('konsol'); }); await p.waitForFunction(() => document.querySelector('#panel').open); await p.waitForTimeout(450); await p.screenshot({ path: `${S}/${nama}-kartu.png` });
     ok(`${nama}: tombol itch.io langsung terlihat`, await p.evaluate(() => document.querySelector('.kartu .isi a').getBoundingClientRect().bottom <= document.querySelector('.kotak').getBoundingClientRect().bottom - 8));

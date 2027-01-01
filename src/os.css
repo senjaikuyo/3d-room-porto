@@ -20,7 +20,7 @@
 .badan dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin-top:8px}.badan dt{font-weight:700;color:var(--teks2)}.badan dd{margin:0}
 .buka{display:table;margin-top:16px;padding:9px 18px;border:3px solid var(--garis);border-radius:12px;background:var(--pil);color:var(--pilteks);font-weight:700;text-decoration:none}
 .berkas{display:grid;grid-template-columns:172px minmax(0,1fr);height:100%}.berkas article{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--garis) transparent}
-.berkas nav{display:grid;align-content:start;gap:3px;padding:12px 10px;overflow:auto;background:color-mix(in srgb,var(--pil) 32%,var(--panel));border-right:2px solid color-mix(in srgb,var(--garis) 35%,transparent)}
+.berkas nav{display:grid;grid-auto-rows:max-content;align-content:start;gap:3px;padding:12px 10px;overflow:auto;background:color-mix(in srgb,var(--pil) 32%,var(--panel));border-right:2px solid color-mix(in srgb,var(--garis) 35%,transparent)}
 .berkas nav button{min-height:40px;padding:0 13px;border-radius:9px;text-align:left;font-weight:700}
 @media (hover:hover){.berkas nav button:hover{background:color-mix(in srgb,var(--pil) 60%,transparent)}}
 .berkas nav button[aria-current]{background:var(--pil);color:var(--pilteks)}
