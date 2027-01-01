@@ -10,7 +10,7 @@ const { p, galat, tutup } = await buka({ viewport: { width: 1280, height: 800 } 
       for (let i = 0; i < N; i++) {
         const x = W * .22 + Math.random() * W * .6, y = Math.random() * H; let t = performance.now(); const cepat = sentuh.cari(x, y, 0); lama += performance.now() - t; t = performance.now();
         const o = new V().setFromMatrixPosition(kamera.matrixWorld), k = new V(x / W * 2 - 1, 1 - y / H * 2, .5).unproject(kamera).sub(o).normalize(), rc = { ray: { origin: o, direction: k }, near: 0, far: Infinity }; let d = Infinity, n = null;
-        for (const [nm, s] of Object.entries(sentuh.status)) s.g.traverse(m => { if (!m.isMesh || m.name === 'layar_foto') return; const h = []; m.raycast(rc, h); for (const q of h) if (q.distance < d) { d = q.distance; n = nm; } }); for (const b of sentuh.HALANG) { const q = kotak(b, o, k); if (q < d) { d = q; n = null; } } asli += performance.now() - t;
+        for (const [nm, g] of [['keyboard', porto.kamar.benda.keyboard], ...Object.entries(sentuh.status).map(([a, s]) => [a, s.g])]) g.traverse(m => { if (!m.isMesh || m.name === 'layar_foto') return; const h = []; m.raycast(rc, h); for (const q of h) if (q.distance < d) { d = q.distance; n = nm; } }); for (const b of sentuh.HALANG) { const q = kotak(b, o, k); if (q < d) { d = q; n = null; } } asli += performance.now() - t;
         if (n) kena++; if (n !== cepat) beda.push([Math.round(x), Math.round(y), n, cepat]);
       } return { beda, kena, cepat: +(lama / N).toFixed(3), bawaan: +(asli / N).toFixed(2) };
     });

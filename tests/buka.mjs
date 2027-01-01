@@ -13,12 +13,17 @@ export const titikBenda = p => p.evaluate(() => {
 const opsi_giscus = j => new URLSearchParams(j.split('?')[1]).get('tiruan');
 export async function buka(opsi = {}, jalur = '/?uji') {
   // ALAMAT=https://... menguji situs yang sudah tayang, bukan dist/ di laptop.
-  const luar = process.env.ALAMAT?.replace(/\/$/, ''), server = luar ? null : await preview({ preview: { port: 0, host: '127.0.0.1' }, logLevel: 'silent' }), url = luar ?? server.resolvedUrls.local[0].replace(/\/$/, '');
+  const luar = process.env.ALAMAT?.replace(/\/$/, ''), laguAsli = process.env.LAGU === 'asli'; // YouTube menolak sebagian lagu kalau alamat halamannya berupa angka IP
+  const server = luar ? null : await preview({ preview: { port: 0, host: laguAsli ? 'localhost' : '127.0.0.1' }, logLevel: 'silent' }), url = luar ?? server.resolvedUrls.local[0].replace(/\/$/, '');
   const b = await chromium.launch({ channel: 'msedge', args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] });
   const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, ...opsi }), p = await ctx.newPage(), galat = [];
   // Giscus ditiru supaya tes tidak bergantung pada internet. ctx.giscus mencatat alamat dan pesan yang dikirim web.
   if (!luar) { const mode = opsi_giscus(jalur); ctx.giscus = []; await ctx.exposeFunction('catatGiscus', x => { ctx.giscus.push(x); });
     await ctx.route('https://giscus.app/**', r => { ctx.giscus.push(r.request().url()); r.fulfill({ contentType: 'text/html', body: `<body style="margin:0;height:420px;background:transparent">komentar tiruan<script>const k=g=>parent.postMessage({giscus:g},'*');addEventListener('message',e=>catatGiscus(JSON.stringify(e.data)));${mode === 'rusak' ? "k({error:'giscus is not installed on this repository'})" : "k({resizeHeight:420});k({error:'Discussion not found'})"}</script>` }); }); }
+  // YouTube juga ditiru: pemutarnya menjawab perintah yang sama dengan aslinya. ctx.lagu mencatat alamat dan perintahnya. LAGU=asli memakai YouTube sungguhan.
+  ctx.lagu = []; if (!laguAsli) { await ctx.exposeFunction('catatLagu', x => { ctx.lagu.push(x); });
+    await ctx.route('https://www.youtube-nocookie.com/**', r => { ctx.lagu.push(r.request().url()); r.fulfill({ contentType: 'text/html', body: `<body style="margin:0;height:100vh;background:#16204a"><script>let jalan=false,t=0,id;const k=i=>parent.postMessage(JSON.stringify({event:'infoDelivery',info:i,id,channel:'widget'}),'*'),s=v=>{jalan=v;k({playerState:v?1:2,currentTime:t})};
+addEventListener('message',e=>{const{event,func,args,...d}=JSON.parse(e.data);if(event==='listening'){id=d.id;return k({playerState:-1,currentTime:0})}catatLagu([func,...args].join(' '));if(func==='playVideo')s(true);if(func==='pauseVideo')s(false);if(func==='seekTo'){t=args[0];k({currentTime:t})}});setInterval(()=>{if(jalan)k({currentTime:t+=.25})},250)</script>` }); }); }
   p.on('console', m => m.type() === 'error' && galat.push(m.text())); p.on('pageerror', e => galat.push(String(e))); p.on('requestfailed', r => galat.push(r.url()));
   await p.goto(url + jalur); return { p, b, ctx, url, galat, tutup: async () => { await b.close(); await server?.close(); } };
 }

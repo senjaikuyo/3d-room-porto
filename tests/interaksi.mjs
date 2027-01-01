@@ -14,10 +14,12 @@ try {
   const titik = await titikBenda(p);
   const semua = await p.evaluate(() => Object.keys(porto.sentuh.status)), tak = semua.filter(n => !titik[n]);
   console.log('benda', semua.length, 'terjangkau dari sudut awal', Object.keys(titik).length, 'tidak:', tak.join(' ') || '-');
-  const judul = { tentang: 'Tentang', skill: 'Yang kupakai', kontak: 'Kontak', pos: 'Kontak', konsol: 'Inside Co' };
+  const judul = { tentang: 'About', kontak: 'Contact', pos: 'Contact', konsol: 'Inside Co' };
   const putaran = n => p.evaluate(n => 2 * Math.acos(Math.min(1, Math.abs(porto.kamar.benda[n].quaternion.w))) * 57.2958, n);
   const ayunan = { daruma: ['daruma', 15, 3200], kucing: ['kucing_tangan', 25, 2300], bonsai: ['bonsai', 2, 2400], lonceng: ['lonceng', 9, 4400] };
   const [ke, dari] = (process.argv[3] ?? '1/1').split('/').map(Number); // bagian ke berapa, supaya bisa dijalankan bersamaan
+  // Keyboard: tidak membesar, tidak membuka apa-apa, cuma tutsnya yang turun (rinciannya di tuts.mjs).
+  { const [x, y] = titik.keyboard; delete titik.keyboard; const g = () => p.evaluate(() => porto.kamar.benda.keyboard.scale.x); if (!hp) { await p.mouse.move(x, y); await w(620); ok('keyboard', await g() === 1 && await p.evaluate(() => porto.sentuh.aktif) === null, 'keyboard membesar saat diarahkan'); } if (hp) await p.touchscreen.tap(x, y); else await p.mouse.click(x, y); await w(700); ok('keyboard', await g() === 1 && !await p.evaluate(() => document.querySelector('#panel').open || !!document.querySelector('#os')), 'keyboard membuka sesuatu'); }
   for (const n of Object.keys(titik).filter((_, i) => i % dari === ke - 1)) {
     const [x, y] = titik[n], atur = await p.evaluate(n => porto.sentuh.status[n].atur, n);
     if (!hp) {
