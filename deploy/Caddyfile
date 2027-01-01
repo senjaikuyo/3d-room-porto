@@ -28,7 +28,21 @@
 	# Alamat halaman portofolio lama tetap sampai ke sini.
 	@lama path /about-me /about-me/ /works /works/
 	redir @lama / 302
-	file_server
+	# Kegiatan GitHub yang diperbarui berkala (github.sh). Sebelum ada, pakai salinan yang ikut dikirim bersama situsnya.
+	@github {
+		path /github.json
+		file {
+			root /tmp
+			try_files /github.json
+		}
+	}
+	handle @github {
+		root * /tmp
+		file_server
+	}
+	handle {
+		file_server
+	}
 	handle_errors {
 		header Cache-Control no-store
 		respond "Tidak ada halaman di sini." {err.status_code}

@@ -14,6 +14,9 @@ services:
     mem_limit: 96m
     pids_limit: 64
     ports: ["127.0.0.1:8020:8080"]
+    # Kegiatan GitHub diambil ulang tiap 6 jam ke /tmp. Kalau gagal, data lama tetap dipakai dan dicoba lagi 15 menit kemudian.
+    command: ["sh", "-c", "while :; do if sh /github.sh > /tmp/github.baru; then mv /tmp/github.baru /tmp/github.json; sleep 21600; else sleep 900; fi; done & exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile"]
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./github.sh:/github.sh:ro
       - ./web:/web:ro
