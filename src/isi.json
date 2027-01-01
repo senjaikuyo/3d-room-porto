@@ -1,0 +1,32 @@
+{
+  "tentang": {
+    "judul": "Tentang",
+    "paragraf": [
+      "Halo, aku Afif Hamzah Siregar. Aku kuliah Teknologi Rekayasa Perangkat Lunak di Politeknik Negeri Batam.",
+      "Aku suka membuat aplikasi dan game, dari web sampai Android. Biasanya aku belajar sambil langsung mencoba.",
+      "Di luar itu aku suka mengutak-atik Linux. Di komputerku ada CachyOS dengan Hyprland.",
+      "Kamar ini dibuat dari kamarku yang asli. Coba tekan barang-barangnya."
+    ]
+  },
+  "skill": {
+    "judul": "Yang kupakai",
+    "kelompok": [
+      {
+        "nama": "Web",
+        "isi": "PHP, Laravel, TypeScript, Next.js, Tailwind"
+      },
+      {
+        "nama": "Aplikasi HP",
+        "isi": "Flutter, React Native"
+      },
+      {
+        "nama": "Data dan lainnya",
+        "isi": "MySQL, Python"
+      },
+      {
+        "nama": "Komputer",
+        "isi": "Arch Linux dan Windows"
+      }
+    ]
+  }
+}
