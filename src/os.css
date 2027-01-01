@@ -20,7 +20,7 @@
 .badan dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin-top:8px}.badan dt{font-weight:700;color:var(--teks2)}.badan dd{margin:0}
 .buka{display:table;margin-top:16px;padding:9px 18px;border:3px solid var(--garis);border-radius:12px;background:var(--pil);color:var(--pilteks);font-weight:700;text-decoration:none}
 .berkas{display:grid;grid-template-columns:172px minmax(0,1fr);height:100%}.berkas article{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--garis) transparent}
-.berkas nav{display:grid;align-content:start;gap:3px;padding:12px 10px;overflow:auto;background:color-mix(in srgb,var(--pil) 32%,var(--panel));border-right:2px solid color-mix(in srgb,var(--garis) 35%,transparent)}
+.berkas nav{display:grid;grid-auto-rows:max-content;align-content:start;gap:3px;padding:12px 10px;overflow:auto;background:color-mix(in srgb,var(--pil) 32%,var(--panel));border-right:2px solid color-mix(in srgb,var(--garis) 35%,transparent)}
 .berkas nav button{min-height:40px;padding:0 13px;border-radius:9px;text-align:left;font-weight:700}
 @media (hover:hover){.berkas nav button:hover{background:color-mix(in srgb,var(--pil) 60%,transparent)}}
 .berkas nav button[aria-current]{background:var(--pil);color:var(--pilteks)}
@@ -48,3 +48,20 @@
 .berkas nav button{line-height:1.25;padding-block:9px}
 /* Bingkai giscus: tingginya mengikuti isinya, warnanya dari public/giscus/. */
 .giscus{position:relative;min-height:200px}.giscus iframe{display:block;width:100%;height:200px;border:0;opacity:0;color-scheme:light;transition:opacity .25s}.giscus.siap iframe{opacity:1}.giscus.siap .tunggu{display:none}.tunggu{position:absolute;inset:0;color:var(--teks2)}
+.tugas{overflow-x:auto;scrollbar-width:none}
+/* Tombol di dalam aplikasi, lalu Kamera, Musik, dan GitHub. */
+.aksi{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}#os .aksi button{min-height:44px;padding:0 18px;border:3px solid var(--garis);border-radius:12px;background:var(--pil);color:var(--pilteks);font-weight:700}#os .aksi [hidden]{display:none}.aksi span{font-size:14px;color:var(--teks2)}
+.j-kamera{width:min(72%,620px);height:min(92%,510px)}.kpos{max-width:680px;margin:0 auto;background:#fff;color:#5A2A35;padding:12px 12px 14px;border:2px solid #E6CFA8;transform:rotate(-.8deg);box-shadow:0 6px 16px rgb(50 20 30/.2)}
+.bidik{position:relative;overflow:hidden;border-radius:2px;background:#E9DCD3}.bidik canvas{display:block;width:100%;aspect-ratio:16/8.6;cursor:grab}.bidik canvas:active{cursor:grabbing}.bidik i{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.badan .kpos p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;max-width:none;margin-top:10px}.kpos b{font:700 21px/1.1 "Baloo 2",Nunito,sans-serif}.kpos span{font-size:14px}
+.j-musik{width:min(72%,640px);height:min(84%,392px)}.musik{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}#os .kaset{height:auto;stroke:none}.kaset text{font:700 19px "Baloo 2",Nunito,sans-serif;fill:#5A2A35}
+.gulung{transform-box:fill-box;transform-origin:center;animation:gulung 2.6s linear infinite paused}.main .gulung{animation-play-state:running}@keyframes gulung{to{transform:rotate(-360deg)}}
+.badan .musik p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}.musik p span{font-size:14px;color:var(--teks2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.garis{margin-top:2px;padding:8px 0;cursor:pointer;touch-action:none;background:linear-gradient(color-mix(in srgb,var(--pil) 62%,var(--panel)) 0 0) center/100% 8px no-repeat}.garis i{display:block;height:8px;background:#A8485A;border-radius:4px}.musik .aksi{margin-top:10px}
+.musik ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}.musik li button{width:100%;min-height:44px;padding:9px 14px;border-radius:9px;text-align:left;font-weight:700;line-height:1.3}.musik li [aria-current]{background:var(--pil);color:var(--pilteks)}@media (hover:hover){.musik li button:not([aria-current]):hover{background:color-mix(in srgb,var(--pil) 45%,transparent)}}
+.j-github{width:min(74%,660px);height:min(88%,452px)}.gh .angka{font-size:18px}.gh .angka b{font:700 34px/1 "Baloo 2",Nunito,sans-serif;color:var(--pilteks);margin-right:4px}#os .gh svg{margin:14px 0 4px;height:auto;stroke:none}.badan .gh h2{margin-top:16px;font-size:20px}
+.g0{fill:#F3E4CC}.g1{fill:#F0C98A}.g2{fill:#D99A4A}.g3{fill:#B0605A}.g4{fill:#7A2F40}[data-waktu=malam] .g0{fill:#5A4052}[data-waktu=malam] .g1{fill:#87555A}[data-waktu=malam] .g2{fill:#B9755A}[data-waktu=malam] .g3{fill:#E2A35C}[data-waktu=malam] .g4{fill:#FBDD9C}
+.gh rect{transform-box:fill-box;transform-origin:center;animation:kotak .35s calc(var(--k)*9ms) cubic-bezier(.34,1.56,.64,1) backwards}@keyframes kotak{from{transform:scale(0)}}
+.gh ul{list-style:none;margin:6px 0 0;padding:0}.gh li a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding:9px 0;color:inherit;text-decoration:none;border-bottom:2px solid color-mix(in srgb,var(--garis) 25%,transparent)}.gh li:last-child a{border:0}.gh li span{color:var(--teks2)}@media (hover:hover){.gh li a:hover b{text-decoration:underline;text-underline-offset:3px}}
+.sempit .musik{grid-template-columns:1fr;gap:20px}.sempit .kaset{max-width:300px;margin-inline:auto}
+@media (max-height:520px) and (min-width:601px){.sempit .musik{grid-template-columns:184px 1fr;gap:24px}.sempit .musik p{margin-top:8px}.sempit .j-kamera article{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:24px;align-items:center}.sempit .j-kamera .aksi{flex-direction:column;align-items:flex-start;margin:0}}

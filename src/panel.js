@@ -1,9 +1,9 @@
 import isi from './isi.json';
 import { suara } from './suara.js';
+import { el } from './el.js';
 import { hati, logo } from './ikon.js';
 import karya from './karya.json';
 
-const el = (tag, props = {}, ...anak) => { const e = Object.assign(document.createElement(tag), props); e.append(...anak); return e; };
 const luar = (label, url) => el('a', { className: 'tombol', href: url, target: '_blank', rel: 'noopener', textContent: label });
 // Deretan logo tanpa tulisan. Namanya tetap dibacakan pembaca layar.
 export const deretLogo = a => el('div', { className: 'logo' }, ...a.map(x => el('a', { href: x.url, target: '_blank', rel: 'noopener', ariaLabel: x.nama, innerHTML: logo(x.ikon) })));

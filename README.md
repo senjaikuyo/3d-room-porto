@@ -4,7 +4,7 @@ Portofolio berbentuk kamar 3D. Tayang di [senjaikuyo.my.id](https://senjaikuyo.m
 
 ![Kamar 3D dengan meja, laptop, rak buku, dan taman kecil](docs/kamar.jpg)
 
-Hampir semua benda bereaksi kalau diarahkan atau ditekan, dan sengaja tidak diberi penunjuk. Laptop di meja bisa dipakai: ada daftar proyek, terminal, catatan, dan komentar.
+Hampir semua benda bereaksi kalau diarahkan atau ditekan, dan sengaja tidak diberi penunjuk. Laptop di meja bisa dipakai: ada daftar proyek, kamera untuk memotret kamarnya, musik, kegiatan GitHub, terminal, catatan, dan komentar. Coba juga mengetik: keyboard di meja ikut tertekan.
 
 ![Layar laptop di dalam kamar](docs/laptop.jpg)
 
@@ -14,6 +14,8 @@ Hampir semua benda bereaksi kalau diarahkan atau ditekan, dan sengaja tidak dibe
 - Modelnya dibuat dengan skrip Python di Blender (`blender/porto.py`). Cahaya dan bayangannya dicetak dulu ke tekstur, jadi browser tidak menghitung cahaya.
 - `index.html` langsung menampilkan layar Start. Kamarnya dimuat di belakang layar itu, mulai dari tekstur 2048, lalu 4096 dan tekstur malam menyusul.
 - Kamar hanya digambar ulang kalau ada yang bergerak.
+- Lagu di aplikasi Musik disusun dan dibunyikan langsung oleh browser (`src/musik.js`), jadi tidak ada berkas lagu.
+- Kegiatan GitHub diambil server tiap 6 jam lewat `deploy/github.sh`. Salinan untuk di laptop: `npm run github`.
 - Komentar memakai [giscus](https://giscus.app) dan disimpan di [Discussions](https://github.com/senjaikuyo/3d-room-porto/discussions) repo ini.
 
 Gayanya terinspirasi dari [Sooah's Room Folio](https://www.sooahs-room-folio.com/). Model dan kodenya dibuat sendiri.
