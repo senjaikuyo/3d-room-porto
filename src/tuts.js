@@ -13,7 +13,7 @@ const BARIS = [
 ];
 // Tuts yang tidak ada di model memakai tetangganya.
 const KEMBAR = { Backspace: 'Equal', Backquote: 'Escape', NumpadEnter: 'Enter', ControlRight: 'ArrowLeft', MetaRight: 'AltRight', ContextMenu: 'AltRight' };
-const DALAM = 0.05, SEBENTAR = 90;
+const DALAM = 0.05;
 
 const bulat = a => Math.round(a * 1e4) + 65536; // tiga angka 17 bit muat dalam satu kunci
 // Semua tuts menyatu dalam satu mesh, jadi tiap tuts dikenali dari segitiga yang saling menyambung.
@@ -47,17 +47,17 @@ export function pasangTuts(keyboard, minta) {
     const dt = Math.min(0.05, Math.max(0, t - lalu) / 1000); lalu = t;
     for (const q of bergerak) {
       const ke = q.tekan ? 1 : 0; q.turun += (ke - q.turun) * (1 - Math.exp(-dt * (q.tekan ? 60 : 24)));
-      if (Math.abs(ke - q.turun) < 0.01) { q.turun = ke; bergerak.delete(q); }
+      if (Math.abs(ke - q.turun) < 0.01) { q.turun = ke; if (q.tekan && q.dilepas) q.tekan = false; else bergerak.delete(q); }
       const a = q.posisi.array; q.titik.forEach((i, j) => { a[i * 3 + 1] = q.asal[j] - q.turun * q.dalam; }); q.posisi.needsUpdate = true;
     }
     minta(); if (bergerak.size) requestAnimationFrame(putar); else jalan = false;
   }
   const gerak = q => { bergerak.add(q); if (!jalan) { jalan = true; lalu = performance.now(); requestAnimationFrame(putar); } };
   const cari = e => peta[KEMBAR[e.code] ?? e.code.replace(/^Numpad(?=\d)/, 'Digit')];
-  const lepas = q => { q.tekan = false; gerak(q); };
-  addEventListener('keydown', e => { const q = cari(e); if (!q || e.repeat || q.tekan) return; clearTimeout(q.tunda); q.tekan = true; q.sejak = performance.now(); gerak(q); suara.bunyi('tuts', 0.92 + Math.random() * 0.16); }, true);
-  // Ketukan yang sangat cepat tetap terlihat turun.
-  addEventListener('keyup', e => { const q = cari(e); if (q) q.tunda = setTimeout(lepas, Math.max(0, SEBENTAR - performance.now() + q.sejak), q); }, true);
+  // Ketukan secepat apa pun tetap turun sampai dasar dulu, baru naik.
+  const lepas = q => { q.dilepas = true; gerak(q); };
+  addEventListener('keydown', e => { const q = cari(e); if (!q || e.repeat || (q.tekan && !q.dilepas)) return; q.tekan = true; q.dilepas = false; gerak(q); suara.bunyi('tuts', 0.92 + Math.random() * 0.16); }, true);
+  addEventListener('keyup', e => { const q = cari(e); if (q?.tekan) lepas(q); }, true);
   addEventListener('blur', () => { for (const q of Object.values(peta)) if (q.tekan) lepas(q); });
   return peta;
 }
