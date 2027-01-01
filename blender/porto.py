@@ -99,3 +99,33 @@ for i in range(n):
     y=Y0+pw*(i+.5); off=[2.1,-1.0,.6][i%3]; cuts=[X0,off,X1]
     for a,b in zip(cuts,cuts[1:]): box('papan',(b-a-.025,pw-.025,.2),((a+b)/2,y,-.17),'kayu',.028)
 box('skirtL',(.1,Y1-Y0-.1,.3),(X0+.05,(Y0+Y1)/2,.03),'panel',.03); box('skirtB',(5.6,.1,.3),(-.7,Y1-.05,.03),'panel',.03)
+# ---------- window + curtain (left wall)
+fy=(WY0+WY1)/2; ww=WY1-WY0; wh=WZ1-WZ0; fx=X0-.1
+for y in(WY0+.07,WY1-.07): box('kusen',(.3,.16,wh),(fx,y,WZ0),'kayuZ',.03)
+for z in(WZ0,WZ0+wh/2-.06,WZ1-.15): box('kusen',(.27,ww,.14),(fx,fy,z),'kayuY',.03)
+box('ambang',(.62,ww+.4,.14),(X0+.08,fy,WZ0-.12),'kayuY',.04)
+tube('rel',[(X0+.34,-1.42,6.12),(X0+.34,2.45,6.12)],.06,'gelap2')
+for y in(-1.45,2.48): ball('ujung',.12,(X0+.34,y,6.12),'gelap2')
+for y in(-.35,1.1): box('gantung',(.34,.1,.1),(X0+.17,y,6.07),'gelap2',.02)
+mark('diam')
+def curtain(name,y0,y1,tie,folds):
+    nu,nv=folds*10,34; vs=[];fs=[]; ztop,zbot=6.03,.22; zt=2.35
+    for j in range(nv+1):
+        z=ztop+(zbot-ztop)*j/nv; d=abs(z-zt)
+        pin=math.exp(-(d/(.95 if z>zt else .7))**2); sp=1-.52*pin
+        for i in range(nu+1):
+            u=i/nu; y=y0+(y1-y0)*u; y=tie+(y-tie)*sp
+            a=.12*(1-.35*pin)*(1+.12*math.sin(3*u*6.28)); ph=2*math.pi*folds*u
+            vs.append((X0+.34+a*math.sin(ph)+.03*math.sin(ph*2+z)-.1*pin*0,y+.018*math.cos(ph),z))
+    for j in range(nv):
+        for i in range(nu): k=j*(nu+1)+i; fs.append((k,k+1,k+nu+2,k+nu+1))
+    o=mesh('gorden',vs,fs); o.data.materials.append(MAT['kain']); o.data.polygons.foreach_set('use_smooth',[True]*len(fs))
+    s=o.modifiers.new('s','SOLIDIFY'); s.thickness=.05; s.offset=0
+    at=o.data.attributes.new('oco','FLOAT_VECTOR','POINT')
+    for q in range(len(vs)): at.data[q].vector=((q%(nu+1))/nu,1-(q//(nu+1))/nv,0)
+    hw=(y1-y0)/2*.5
+    o=rbox('tali',(.42,hw*2+.1,.2),.17,(X0+.34,tie+((y0+y1)/2-tie)*.48,zt-.1),'marun',.05)
+    mark(name,(X0+.34,(y0+y1)/2,6.12)); k=folds
+    for i in range(k): lathe('cincin',[(.075,-.03),(.1,-.03),(.1,.03),(.075,.03)],(X0+.34,y0+(y1-y0)*(i+.5)/k,6.12),'kenop',(R(90),0,0),24)
+    mark('diam')
+curtain('gorden_1',-1.38,-.3,-1.2,5); curtain('gorden_2',1.2,2.38,2.15,5)
