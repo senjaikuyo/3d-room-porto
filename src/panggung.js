@@ -20,9 +20,11 @@ export async function siapkan({ kanvas, muat, waktu, kemajuan }) {
   await kamar.siapkanMasuk();
 
   // Gambar ulang hanya kalau ada yang berubah. terbang = kamera sedang digerakkan animasi, bukan pengunjung.
-  const keadaan = { terbang: false }; let jalan = false, sampai = 0, frame = 0, putus = false;
+  const keadaan = { terbang: false }; let jalan = false, sampai = 0, frame = 0, putus = false, terakhir = 0;
   const minta = () => { sampai = performance.now() + 120; if (!jalan) { jalan = true; requestAnimationFrame(putar); } };
-  function putar() {
+  function putar(t) {
+    // Selama video YouTube tampil, layar di atas 100 Hz digambar selang-seling, supaya keduanya tidak berebut kartu grafis.
+    if (pemutar.kotak && t - terakhir < 9.5) return requestAnimationFrame(putar); terakhir = t;
     if (!keadaan.terbang && jaga()) sampai = performance.now() + 120;
     if (!putus) { renderer.render(adegan, kamera); frame++; }
     if (performance.now() < sampai) requestAnimationFrame(putar); else jalan = false;
