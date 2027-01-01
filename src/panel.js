@@ -1,5 +1,6 @@
 import isi from './isi.json';
 import { suara } from './suara.js';
+import { pemutar } from './musik.js';
 import { el } from './el.js';
 import { hati, logo } from './ikon.js';
 import karya from './karya.json';
@@ -25,7 +26,7 @@ function susun(nama) {
 export const gambarKarya = nama => { const k = nama.toLowerCase().replace(/[^a-z0-9]+/g, '-'); return karya[k] ? `${import.meta.env.BASE_URL}karya/${karya[k]}` : null; };
 function tampil(nama) {
   const kartu = isi[nama].kartu, foto = kartu && gambarKarya(kartu); kotak.classList.toggle('kartu', !!kartu); gambar.hidden = !kartu;
-  if (kartu) gambar.replaceChildren(foto ? el('img', { src: foto, alt: `Tampilan ${kartu}` }) : el('div', { className: 'layar-konsol', innerHTML: hati }));
+  if (kartu) gambar.replaceChildren(foto ? el('img', { src: foto, alt: `${kartu} preview` }) : el('div', { className: 'layar-konsol', innerHTML: hati }));
   judul.textContent = isi[nama].judul; badan.replaceChildren(...susun(nama)); badan.scrollTop = 0; judul.focus({ preventScroll: true });
 }
 const gerak = (dari, ke, atur) => kotak.animate([{ transform: `scale(${dari})`, opacity: dari < 1 ? 0 : 1 }, { transform: `scale(${ke})`, opacity: ke < 1 ? 0 : 1 }], atur);
@@ -33,7 +34,7 @@ const gerak = (dari, ke, atur) => kotak.animate([{ transform: `scale(${dari})`, 
 export const adaPanel = nama => nama in isi;
 export function buka(nama) {
   if (d.open) { tampil(nama); return Promise.resolve(); }
-  d.showModal(); tampil(nama); suara.bunyi('buka'); gerak(0.85, 1, { duration: 320, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+  d.showModal(); pemutar.angkat(true); tampil(nama); suara.bunyi('buka'); gerak(0.85, 1, { duration: 320, easing: 'cubic-bezier(.34,1.56,.64,1)' });
   return new Promise(r => { selesai = r; });
 }
 let menutup = false;
@@ -45,4 +46,4 @@ async function tutup() {
 d.querySelector('.tutup').onclick = tutup;
 d.addEventListener('cancel', e => { e.preventDefault(); tutup(); });
 d.addEventListener('click', e => { if (e.target === d) tutup(); });
-d.addEventListener('close', () => { selesai?.(); selesai = null; });
+d.addEventListener('close', () => { pemutar.angkat(false); selesai?.(); selesai = null; });

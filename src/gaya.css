@@ -1,12 +1,13 @@
-@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url("@fontsource/baloo-2/files/baloo-2-latin-700-normal.woff2") format("woff2")}
-@font-face{font-family:"Nunito";font-weight:500;font-display:swap;src:url("@fontsource/nunito/files/nunito-latin-500-normal.woff2") format("woff2")}
-@font-face{font-family:"Nunito";font-weight:700;font-display:swap;src:url("@fontsource/nunito/files/nunito-latin-700-normal.woff2") format("woff2")}
-:root{--panel:#FFF4E6;--garis:#8A5A44;--ikon:#8A5A44;--teks:#3B2A2A;--teks2:#6E5148;--pil:#F0CFA0;--pilteks:#6B2F3C;--latar:#E9DCD3;color-scheme:light}
+/* Huruf Cherry Bomb One kecil dari asalnya, jadi dibesarkan 13% supaya setara dengan Mali. */
+@font-face{font-family:"Cherry Bomb One";font-display:block;size-adjust:113%;src:url("@fontsource/cherry-bomb-one/files/cherry-bomb-one-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:Mali;font-weight:500;font-display:swap;src:url("@fontsource/mali/files/mali-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:Mali;font-weight:700;font-display:swap;src:url("@fontsource/mali/files/mali-latin-700-normal.woff2") format("woff2")}
+:root{--judul:"Cherry Bomb One",Mali,sans-serif;--panel:#FFF4E6;--garis:#8A5A44;--ikon:#8A5A44;--teks:#3B2A2A;--teks2:#6E5148;--pil:#F0CFA0;--pilteks:#6B2F3C;--latar:#E9DCD3;color-scheme:light}
 [data-waktu=malam]{--panel:#47303F;--garis:#A97F78;--ikon:#F3E8DC;--teks:#F3E8DC;--teks2:#D3BFB6;--pil:#6E4350;--pilteks:#F3E8DC;--latar:#2A2C55;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;overflow:hidden;background:var(--latar);color:var(--teks);font:500 17px/1.6 Nunito,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+html,body{height:100%;overflow:hidden;background:var(--latar);color:var(--teks);font:500 17px/1.6 Mali,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 #kanvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-h1,h2{font-family:"Baloo 2",Nunito,sans-serif;font-weight:700;line-height:1.2}
+h1,h2{font-family:var(--judul);font-weight:400;line-height:1.2}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--pilteks);outline-offset:3px}
 svg{display:block;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -15,22 +16,36 @@ svg{display:block;width:28px;height:28px;fill:none;stroke:currentColor;stroke-wi
 #muat{position:fixed;inset:-4vmax;display:grid;place-content:center;justify-items:center;gap:26px;background:#F0CFA0;border:14px solid #8A5A44;border-radius:52px;color:#6B2F3C;text-align:center;z-index:4;will-change:transform}
 #muat h1{font-size:clamp(46px,9.500vw,112px);line-height:1}
 #muat [hidden]{display:none}
-#mulai{position:relative;overflow:hidden;min-width:190px;padding:12px 46px;border:5px solid #8A5A44;border-radius:20px;background:#FFF4E6;color:#6B2F3C;font:700 28px/1.300 "Baloo 2",Nunito,sans-serif;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+#mulai{position:relative;overflow:hidden;min-width:190px;padding:8px 46px 13px;border:5px solid #8A5A44;border-radius:20px;background:#FFF4E6;color:#6B2F3C;font:400 28px/1.3 var(--judul);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
 #mulai i{position:absolute;inset:0;background:#F6C98A;transform:scaleX(0);transform-origin:left;transition:transform .35s}
 #mulai span{position:relative}
 #mulai.tunggu i{transform:scaleX(var(--maju,0))}
 @media (hover:hover){#mulai:hover{transform:scale(1.12)}}
+#cara{position:absolute;inset:auto calc(4vmax + 20px) calc(4vmax + 7%);font-size:clamp(20px,2.1vw,27px);line-height:1.3;text-wrap:balance}
+#cara .jari{display:none}
+@media (hover:none) and (pointer:coarse){#cara .tetikus{display:none}#cara .jari{display:inline}}
 
 #alat{position:fixed;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));display:flex;gap:12px;z-index:1}
 #alat button,.tutup{width:56px;height:56px;display:grid;place-items:center;padding:0;background:var(--panel);color:var(--ikon);border:5px solid var(--garis);border-radius:16px;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background-color .4s,border-color .4s}
 @media (hover:hover){#alat button:hover{transform:scale(1.1)}.tutup:hover{transform:rotate(-8deg) scale(1.1)}}
+
+/* Pemutar YouTube di pojok kamar. YouTube mewajibkan videonya terlihat dan minimal 200x200. */
+#radio{position:fixed;inset:auto auto max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));z-index:1;height:auto;padding:0;color:inherit;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;width:276px;overflow:hidden;background:var(--panel);border:5px solid var(--garis);border-radius:16px;animation:radio .6s cubic-bezier(.34,1.4,.64,1)}
+#radio[hidden]{display:none}
+#radio iframe{display:block;grid-column:1/-1;width:100%;height:200px;border:0;background:#000}
+#radio p{padding:7px 4px 8px 14px;line-height:1.2}#radio b{display:block;font:400 18px/1.25 var(--judul)}#radio span{font-size:14px;color:var(--teks2)}
+#radio button{width:44px;height:44px;padding:11px;border:0;background:none;color:var(--ikon)}#radio svg{width:100%;height:100%;stroke-width:3}
+@keyframes radio{from{transform:translateY(calc(100% + 24px))}}
+/* HP tegak: video di kiri, judulnya di samping, supaya kamarnya tetap kelihatan. */
+@media (max-width:600px) and (orientation:portrait){#radio{inset:auto 12px max(12px,env(safe-area-inset-bottom));width:auto;grid-template-columns:200px minmax(0,1fr) auto}#radio iframe{grid-column:1}#radio button{align-self:start}}
+@media (max-height:520px) and (orientation:landscape){#radio{inset:auto auto 10px max(10px,env(safe-area-inset-left));width:210px}}
 
 dialog{border:0;padding:0;background:none;color:inherit;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden}
 dialog[open]{display:grid;grid-template-rows:minmax(0,1fr);place-items:center}
 dialog::backdrop{background:rgb(40 26 34/.28);backdrop-filter:blur(3px)}
 .kotak{position:relative;display:flex;flex-direction:column;align-items:center;width:min(800px,calc(100% - 48px));max-height:min(760px,calc(100% - 72px));background:var(--panel);border:6px solid var(--garis);border-radius:24px;padding:28px 0 0}
 .tutup{position:absolute;top:-22px;right:-18px}
-#judul{font-size:30px;padding:6px 36px 4px;border-radius:999px;background:var(--pil);color:var(--pilteks);outline:none}
+#judul{font-size:30px;padding:4px 36px 10px;border-radius:999px;background:var(--pil);color:var(--pilteks);outline:none}
 .isi{width:100%;overflow-y:auto;overscroll-behavior:contain;padding:20px 36px 32px;scrollbar-color:var(--garis) transparent}
 .isi p{max-width:62ch}.isi p+p{margin-top:12px}
 .butir{padding:18px 0}.butir+.butir{border-top:2px solid color-mix(in srgb,var(--garis) 35%,transparent)}
@@ -50,4 +65,11 @@ dialog::backdrop{background:rgb(40 26 34/.28);backdrop-filter:blur(3px)}
 @media (max-width:600px){.kotak{width:calc(100% - 24px);max-height:calc(100% - 96px)}.isi{padding:16px 20px 24px}.tutup{top:-26px;right:-4px}#judul{font-size:26px}}
 /* HP miring: gambar di kiri, tulisan dan tombol di kanan, supaya tombolnya langsung terlihat. */
 @media (max-height:520px) and (min-width:601px){.kotak{max-height:calc(100% - 56px)}.kartu{display:grid;grid-template-columns:42% minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);width:min(720px,calc(100% - 64px))}.kartu .gambar{grid-row:1/3;aspect-ratio:auto;border-width:0 6px 0 0;border-right:6px solid var(--garis);border-radius:17px 0 0 17px}.kartu #judul{margin:20px 28px 0}.kartu .isi{padding:2px 28px 22px}.kartu .baris{margin-top:14px}.hati{width:42%}}
+/* Panel tidak menutupi kotak lagu: bergeser ke kanan seperlunya, atau naik kalau jendelanya tegak. */
+/* Latarnya tidak diburamkan selama videonya jalan: buramnya dihitung ulang tiap gambar video, dan itu memakan separuh tenaga kartu grafis. */
+[data-radio] dialog::backdrop{backdrop-filter:none}
+@media (orientation:landscape){[data-radio] #panel{justify-items:start}[data-radio] .kotak{--l:min(var(--lebar,800px),100% - var(--kiri,308px) - 26px);width:var(--l);margin-left:max(var(--kiri,308px),(100% - var(--l))/2)}[data-radio] .kartu{--lebar:520px}}
+@media (orientation:portrait){[data-radio] #panel{padding-bottom:284px}}
+@media (max-width:600px) and (orientation:portrait){[data-radio] #panel{padding-bottom:222px}}
+@media (max-height:520px) and (orientation:landscape){[data-radio] .kotak{--kiri:232px}[data-radio] .kartu{--lebar:720px}}
 

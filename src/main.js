@@ -17,13 +17,14 @@ $('#alat').inert = true;
 
 // Baru masuk lewat GitHub: sesudah Start, laptop langsung terbuka di Komentar.
 const tujuan = kembaliDariGithub() ? 'komentar' : null;
-const ditekan = new Promise(r => { if (mulai.dataset.tekan) r(); mulai.onclick = r; });
+// Browser baru mengizinkan bunyi sesudah ada yang ditekan, jadi suaranya menyala bersama tombol Start.
+const ditekan = new Promise(r => { mulai.onclick = () => { suara.atur(true); r(); }; if (mulai.dataset.tekan) mulai.onclick(); });
 
 const siap = import('./panggung.js').then(m => m.siapkan({ kanvas: $('#kanvas'), muat, waktu, kemajuan: p => mulai.style.setProperty('--maju', p) }));
 async function jalankan() {
   await ditekan;
   let cepat = false; siap.then(() => { cepat = true; }, () => {}); await null;
-  if (!cepat) { mulai.classList.add('tunggu'); mulai.lastElementChild.textContent = 'Sebentar'; mulai.setAttribute('aria-busy', 'true'); }
+  if (!cepat) { mulai.classList.add('tunggu'); mulai.lastElementChild.textContent = 'Loading'; mulai.setAttribute('aria-busy', 'true'); }
   const panggung = await siap; $('#alat').inert = false;
   await panggung.mulai(tujuan);
 }

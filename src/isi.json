@@ -1,89 +1,89 @@
 {
   "proyek": {
-    "judul": "Proyek",
+    "judul": "Projects",
     "daftar": [
       {
         "nama": "EyeLens",
         "alat": "Flutter, Laravel",
-        "teks": "Aplikasi Android untuk orang yang susah membaca tulisan kecil. Arahkan kamera ke teks, lalu aplikasinya membacakan. Tetap jalan tanpa internet.",
+        "teks": "An Android app for people who struggle to read small text. Point your camera at it and the app reads it out loud. Works offline too.",
         "tautan": "https://github.com/senjaikuyo/eye_lens/releases",
-        "label": "Rilis di GitHub",
-        "kecil": "APK untuk Android 7 ke atas"
+        "label": "Releases on GitHub",
+        "kecil": "APK for Android 7 and up"
       },
       {
         "nama": "JALA",
         "alat": "Flutter, Laravel",
-        "teks": "Marketplace bahan segar dari petani dan nelayan, dibuat untuk Tech League 2026. AI menyiapkan drafnya, manusia yang menyetujui.",
+        "teks": "A marketplace for fresh food from farmers and fishers, made for Tech League 2026. AI writes the draft, people approve it.",
         "tautan": "https://github.com/wvndy/Tech-League/releases",
-        "label": "Rilis di GitHub",
-        "kecil": "APK untuk Android 7 ke atas"
+        "label": "Releases on GitHub",
+        "kecil": "APK for Android 7 and up"
       },
       {
         "nama": "V-EX+",
         "alat": "Next.js, Three.js, Laravel",
-        "teks": "Pameran virtual 3D untuk karya mahasiswa Polibatam, lanjutan V-EX. Dipakai di PBL Expo 2026 dan dibuat bersama tim.",
+        "teks": "A 3D virtual exhibition for student work at Polibatam, the follow-up to V-EX. Used at PBL Expo 2026 and built with a team.",
         "tautan": "https://expo.polibatam.ac.id",
-        "label": "Buka situsnya",
+        "label": "Open the site",
         "kecil": "expo.polibatam.ac.id"
       },
       {
         "nama": "Acer Control",
         "alat": "Python, QML",
-        "teks": "Control Center laptop Acer, dibuat ulang untuk Linux. Bisa memantau suhu, mengatur kipas, lampu keyboard, dan batas isi baterai. Belum diuji di laptop sungguhan.",
+        "teks": "The Acer laptop control center, rebuilt for Linux. It reads temperatures and sets the fans, keyboard lights, and battery charge limit. Not tested on a real laptop yet.",
         "tautan": "https://github.com/senjaikuyo/control-center-acer",
-        "label": "Lihat di GitHub"
+        "label": "See it on GitHub"
       },
       {
         "nama": "Inside Co",
-        "alat": "Game PC",
-        "teks": "Kamu jadi CEO perusahaan oksigen yang mewarisi utang 10 juta dolar. Kerja jujur atau cari jalan pintas, asal tidak ketahuan asistenmu.",
+        "alat": "PC game",
+        "teks": "You run an oxygen company that inherited a 10 million dollar debt. Work honestly or take shortcuts, as long as your assistant doesn't find out.",
         "tautan": "https://farsight-studio.itch.io/inside-co",
-        "label": "Mainkan di itch.io"
+        "label": "Play on itch.io"
       },
       {
         "nama": "takkenal",
         "alat": "Laravel",
-        "teks": "Web untuk mengobrol atau menelepon orang yang belum kamu kenal. Tanpa akun, langsung pakai. Masih tahap uji."
+        "teks": "A site for chatting with or calling people you haven't met yet. No account, just open it. Still being tested."
       },
       {
         "nama": "V-EX",
         "alat": "Next.js, React, Three.js",
-        "teks": "Pameran virtual 3D, proyek kuliah di Politeknik Negeri Batam."
+        "teks": "A 3D virtual exhibition, made for a class at Politeknik Negeri Batam."
       }
     ]
   },
   "tentang": {
-    "judul": "Tentang",
+    "judul": "About",
     "paragraf": [
-      "Halo, aku Afif Hamzah Siregar. Aku kuliah Teknologi Rekayasa Perangkat Lunak di Politeknik Negeri Batam.",
-      "Aku suka membuat aplikasi dan game, dari web sampai Android. Biasanya aku belajar sambil langsung mencoba.",
-      "Di luar itu aku suka mengutak-atik Linux. Di komputerku ada CachyOS dengan Hyprland.",
-      "Kamar ini dibuat dari kamarku yang asli. Coba tekan barang-barangnya."
+      "Hi, I'm Afif Hamzah Siregar. I study Software Engineering Technology at Politeknik Negeri Batam.",
+      "I like making apps and games, from web to Android. I usually learn by building the thing right away.",
+      "Outside of that I like tinkering with Linux. My computer runs CachyOS with Hyprland.",
+      "This room is modeled after my real one. Try pressing the things in it."
     ]
   },
   "skill": {
-    "judul": "Yang kupakai",
+    "judul": "What I use",
     "kelompok": [
       {
         "nama": "Web",
         "isi": "PHP, Laravel, TypeScript, Next.js, Tailwind"
       },
       {
-        "nama": "Aplikasi HP",
+        "nama": "Mobile apps",
         "isi": "Flutter, React Native"
       },
       {
-        "nama": "Data dan lainnya",
+        "nama": "Data and more",
         "isi": "MySQL, Python"
       },
       {
-        "nama": "Komputer",
-        "isi": "Arch Linux dan Windows"
+        "nama": "Computer",
+        "isi": "Arch Linux and Windows"
       }
     ]
   },
   "kontak": {
-    "judul": "Kontak",
+    "judul": "Contact",
     "ikon": [
       {
         "nama": "LinkedIn",

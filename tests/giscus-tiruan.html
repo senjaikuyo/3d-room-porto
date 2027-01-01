@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Peniru giscus untuk tes: susunan kelas, cara memasang tema, dan pesannya sama dengan yang asli. MODE: kosong (belum ada komentar), ada, atau rusak. -->
+<style>body{margin:0}main form,main .gsc-comment{height:150px}.gsc-header{height:40px}</style>
+<main><div class="gsc-comments">
+  <div class="gsc-header">0 comments</div>
+  <form class="gsc-comment-box"><div class="gsc-comment-box-tabs">Write Preview</div><div class="gsc-comment-box-main"><textarea></textarea><div class="gsc-comment-box-textarea-extras">M</div></div><div class="gsc-comment-box-bottom"><button class="btn-primary">Comment</button></div></form>
+  <div class="gsc-timeline"></div>
+</div></main>
+<script>
+const MODE = '__MODE__', cari = s => document.querySelector(s), kirim = g => parent.postMessage({ giscus: g }, '*'); let jumlah = 0;
+function tema(u) { // yang lama baru dibuang sesudah yang baru termuat
+  if (!u.startsWith('https')) return; const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', crossOrigin: 'anonymous', href: u });
+  l.onload = () => { cari('#giscus-theme')?.remove(); l.id = 'giscus-theme'; }; document.head.append(l);
+}
+function tambah(t) { const k = Object.assign(document.createElement('div'), { className: 'gsc-comment', textContent: t }); cari('.gsc-timeline').append(k); kirim({ discussion: { totalCommentCount: ++jumlah }, viewer: {} }); }
+addEventListener('message', e => { catatGiscus(JSON.stringify(e.data)); const t = e.data.giscus?.setConfig?.theme; if (t) tema(t); });
+cari('form').onsubmit = e => { e.preventDefault(); tambah(cari('textarea').value); };
+if (MODE === 'rusak') kirim({ error: 'giscus is not installed on this repository' });
+else { tema(new URLSearchParams(location.search).get('theme')); MODE === 'ada' ? tambah('welcome!!') : kirim({ error: 'Discussion not found' }); new ResizeObserver(() => kirim({ resizeHeight: Math.ceil(document.body.getBoundingClientRect().height) })).observe(document.body); }
+</script>

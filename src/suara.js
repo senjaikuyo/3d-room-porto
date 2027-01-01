@@ -1,4 +1,4 @@
-// Bunyi dibuat langsung di browser, jadi tidak ada berkas yang diunduh.
+// Bunyi benda dibuat langsung di browser, jadi tidak ada berkas yang diunduh.
 let ctx, nyala = false; const pendengar = new Set();
 // Tiap nada: dari (Hz), ke (Hz), lama (detik), keras, bentuk, tunda (detik)
 const NADA = {
@@ -10,11 +10,13 @@ const NADA = {
   main: [[523, 523, 0.08, 0.05, 'square'], [659, 659, 0.08, 0.05, 'square', 0.08], [1047, 1047, 0.2, 0.05, 'square', 0.16]],
   lonceng: [0, 0.55, 1.15].flatMap((t, i) => [[2489, 2483, 1.5, 0.06 / (i + 1), 'sine', t], [6720, 6700, 0.5, 0.016 / (i + 1), 'sine', t], [3980, 3970, 0.9, 0.02 / (i + 1), 'sine', t]]),
 };
+// Di HP, lagunya berhenti saat pengunjung pindah aplikasi. Kalau browsernya menolak melanjutkan, sentuhan berikutnya menyalakannya lagi.
+addEventListener('pointerup', () => { if (nyala && ctx.state !== 'running') ctx.resume(); });
+document.addEventListener('visibilitychange', () => { if (nyala && matchMedia('(pointer:coarse)').matches) document.hidden ? ctx.suspend() : ctx.resume(); });
 export const suara = {
   // Mengembalikan fungsi untuk berhenti mendengarkan.
   saatBerubah(f) { pendengar.add(f); return () => pendengar.delete(f); },
-  get konteks() { return ctx; },
-  get nyala() { return nyala; },
+  get nyala() { return nyala; }, get ctx() { return ctx; },
   atur(v) { nyala = v; if (v) { ctx ??= new AudioContext(); ctx.resume(); this.bunyi('klik'); } pendengar.forEach(f => f(v)); },
   bunyi(jenis, kali = 1) {
     if (!nyala || !ctx) return;

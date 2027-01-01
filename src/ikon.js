@@ -5,6 +5,7 @@ const IKON = {
   malam: '<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', silang: '<path d="M6 6l12 12M18 6 6 18"/>',
   pulang: '<path d="M10 6l-6 6 6 6M4.500 12H20"/>', kecil: '<path d="M6 17h12"/>', besar: '<path d="M6 6h12v12H6z"/>',
+  balon: '<path d="M4 5.5h16V16h-9l-4.5 4v-4H4z"/>', pena: '<path d="M5 19l1-4.5L16.5 4 20 7.5 9.5 18z"/>',
 };
 export const ikon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${IKON[n]}</svg>`;
 // Logo tempat kontak, diisi penuh supaya terbaca walau kecil.
