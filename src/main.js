@@ -1,7 +1,6 @@
 // Pintu masuk yang ringan: layar Start, panel, dan tombol. Kamar 3D dimuat di belakangnya (panggung.js).
 import './gaya.css';
 import { suara } from './suara.js';
-import { pemutar } from './musik.js';
 import { buka } from './panel.js';
 import { ikon } from './ikon.js';
 import { kembaliDariGithub } from './komentar.js';
@@ -21,7 +20,7 @@ const tujuan = kembaliDariGithub() ? 'komentar' : null;
 // Browser baru mengizinkan bunyi sesudah ada yang ditekan, jadi suaranya menyala bersama tombol Start.
 const ditekan = new Promise(r => { mulai.onclick = () => { suara.atur(true); r(); }; if (mulai.dataset.tekan) mulai.onclick(); });
 
-const siap = import('./panggung.js').then(m => m.siapkan({ kanvas: $('#kanvas'), muat, waktu, lagu: pemutar.mulai, kemajuan: p => mulai.style.setProperty('--maju', p) }));
+const siap = import('./panggung.js').then(m => m.siapkan({ kanvas: $('#kanvas'), muat, waktu, kemajuan: p => mulai.style.setProperty('--maju', p) }));
 async function jalankan() {
   await ditekan;
   let cepat = false; siap.then(() => { cepat = true; }, () => {}); await null;

@@ -5,12 +5,13 @@ import { muatKamar } from './kamar.js';
 import { buatKamera } from './kamera.js';
 import { buatSentuh } from './sentuh.js';
 import { buka, adaPanel } from './panel.js';
+import { pemutar } from './musik.js';
 import { suara } from './suara.js';
 import { pasangLayar } from './layar.js';
 import { buatLaptop } from './laptop.js';
 import { pasangTuts } from './tuts.js';
 
-export async function siapkan({ kanvas, muat, waktu, lagu, kemajuan }) {
+export async function siapkan({ kanvas, muat, waktu, kemajuan }) {
   const renderer = new THREE.WebGLRenderer({ canvas: kanvas, antialias: true, powerPreference: 'high-performance' });
   const kecil = matchMedia('(pointer:coarse)').matches || (navigator.deviceMemory ?? 8) <= 4 || renderer.capabilities.maxTextureSize < 4096 || Math.min(screen.width, screen.height) < 700;
   const k = buatKamera(kanvas), { kamera, kendali, ukur, jaga } = k, adegan = new THREE.Scene();
@@ -73,7 +74,7 @@ export async function siapkan({ kanvas, muat, waktu, lagu, kemajuan }) {
   const laptop = buatLaptop({ k, keadaan, sentuh, minta, layar, potret, waktu: { get malam() { return malam; }, ganti: gantiWaktu } });
   // Semua bahan dan tekstur disiapkan selagi layar Start masih menutupi, jadi perpindahannya tidak tersendat.
   await renderer.compileAsync(adegan, kamera); renderer.render(adegan, kamera);
-  if (new URLSearchParams(location.search).has('uji')) window.porto = { renderer, kamera, kendali, sentuh, kamar, adegan, laptop, minta, mulai: false, get frame() { return frame; }, get malam() { return malam; } };
+  if (new URLSearchParams(location.search).has('uji')) window.porto = { renderer, kamera, kendali, sentuh, kamar, adegan, laptop, pemutar, minta, mulai: false, get frame() { return frame; }, get malam() { return malam; } };
 
   let sepi = true; // tidak ada gerakan besar: tekstur tajam boleh dipasang
   const senggang = () => new Promise(r => { window.requestIdleCallback ? requestIdleCallback(r, { timeout: 1000 }) : setTimeout(r, 200); });
@@ -91,7 +92,7 @@ export async function siapkan({ kanvas, muat, waktu, lagu, kemajuan }) {
     gsap.timeline({ onComplete: () => muat.remove() }).set(muat, { transformPerspective: 1200 })
       .to(muat.querySelectorAll('button'), { autoAlpha: 0, duration: 0.2 }, 0)
       .to(muat, { scale: 0.52, duration: 0.95, ease: 'sine.inOut' }, 0.05)
-      .to(muat, { y: () => innerHeight * 1.3, rotationX: 32, rotationY: -14, rotationZ: -7, duration: 1, ease: 'power2.in' }, 0.55).call(lagu, [], 0.9);
+      .to(muat, { y: () => innerHeight * 1.3, rotationX: 32, rotationY: -14, rotationZ: -7, duration: 1, ease: 'power2.in' }, 0.55).call(pemutar.mulai, [], 0.9);
     // Ukuran jendela bisa berubah di tengah jalan: posisi pulangnya ikut dihitung lagi.
     const ubah = () => { pulang.copy(kamera.position); jauh(); }; addEventListener('resize', ubah);
     const pendaratan = gsap.to(q, { s: 0, duration: 2.6, delay: 0.9, ease: 'power3.out', onUpdate: jauh }).then(() => { removeEventListener('resize', ubah); keadaan.terbang = false; kendali.enabled = true; minta(); });

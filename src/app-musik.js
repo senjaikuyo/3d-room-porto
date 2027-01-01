@@ -1,4 +1,4 @@
-// Musik: kaset dengan tiga lagu. Lagunya dibunyikan pemutar di musik.js.
+// Musik: kaset dengan tiga lagu. Lagunya dibunyikan oleh musik.js.
 import { el } from './el.js';
 import { LAGU, pemutar } from './musik.js';
 
