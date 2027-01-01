@@ -39,3 +39,46 @@ mat('dinding','#E9CDA6',.8); mat('panel','#F3E9DB',.7); wood('kayu','#97552C','#
 mat('emas','#D8922A',.8); mat('marun','#96304A'); mat('gelap','#3D3646',.6); mat('gelap2','#544B5E',.65); mat('navy','#2F3D66',.85); mat('awan','#E6D2AC')
 mat('abu','#ABA3A8'); mat('laci','#EDDDBE'); mat('muka','#B98052'); mat('biru','#3F74B4'); mat('hijau','#7E9B5C'); mat('daun','#5F8F45'); mat('rumput','#7C9A50',.9); mat('batu','#C9BFB0',.85); mat('alas','#B5A797',.85)
 mat('kenop','#E0A63C',.6); mat('kertas','#F3E7CF'); mat('layar','#2C2A40',.5,.5); mat('huruf','#4A2320'); mat('t1','#F2C46B',.6,1.1); mat('t2','#EADFD3',.6,.9); mat('t3','#86B4E0',.6,1.0); mat('cahaya','#FFD08A',.5,7); mat('latar','#DDC3A6',1)
+# ---------- helpers
+def finish(o,m,bev=0,seg=3,ang=35,parent=None):
+    if m: o.data.materials.append(MAT[m])
+    if o.type=='MESH':
+        o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons))
+        b=o.modifiers.new('b','BEVEL'); b.width=max(bev,.0001); b.segments=seg if bev else 1; b.limit_method='ANGLE'; b.angle_limit=R(ang); b.harden_normals=True; b.use_clamp_overlap=True
+    if parent: o.parent=parent
+    return o
+def mesh(name,vs,fs):
+    me=bpy.data.meshes.new(name); me.from_pydata(vs,[],fs); o=bpy.data.objects.new(name,me); col.objects.link(o)
+    bm=bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bm.to_mesh(me); bm.free(); return o
+def prism(name,pts,h,m,at=(0,0,0),rot=(0,0,0),bev=.03,seg=3,parent=None):
+    n=len(pts); o=mesh(name,[(x,y,0) for x,y in pts]+[(x,y,h) for x,y in pts],[tuple(range(n))[::-1],tuple(range(n,2*n))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)])
+    o.location=at; o.rotation_euler=rot; return finish(o,m,bev,seg,parent=parent)
+def box(name,s,at,m,bev=.03,rot=(0,0,0),seg=3,parent=None):   # at = centre of the bottom
+    x,y,z=s; return prism(name,[(-x/2,-y/2),(x/2,-y/2),(x/2,y/2),(-x/2,y/2)],z,m,at,rot,bev,seg,parent)
+def rr(x,y,r,k=5):
+    p=[]
+    for cx,cy,a0 in((x/2-r,y/2-r,0),(-x/2+r,y/2-r,90),(-x/2+r,-y/2+r,180),(x/2-r,-y/2+r,270)):
+        p+=[(cx+r*math.cos(R(a0+90*i/k)),cy+r*math.sin(R(a0+90*i/k))) for i in range(k+1)]
+    return p
+def rbox(name,s,r,at,m,bev=.03,rot=(0,0,0),seg=3,parent=None): return prism(name,rr(s[0],s[1],r),s[2],m,at,rot,bev,seg,parent)
+def lathe(name,prof,at,m,rot=(0,0,0),k=32,bev=0,parent=None):
+    vs=[];fs=[]
+    for r,z in prof: vs+=[(r*math.cos(2*math.pi*i/k),r*math.sin(2*math.pi*i/k),z) for i in range(k)]
+    for j in range(len(prof)-1): fs+=[(j*k+i,j*k+(i+1)%k,(j+1)*k+(i+1)%k,(j+1)*k+i) for i in range(k)]
+    fs+=[tuple(range(k))[::-1],tuple(range((len(prof)-1)*k,len(prof)*k))]
+    o=mesh(name,vs,fs); o.location=at; o.rotation_euler=rot; return finish(o,m,bev,parent=parent)
+def tube(name,pts,r,m,smooth=False,parent=None):
+    c=bpy.data.curves.new(name,'CURVE'); c.dimensions='3D'; c.bevel_depth=r; c.bevel_resolution=2; c.use_fill_caps=True; c.resolution_u=7
+    if smooth:
+        s=c.splines.new('BEZIER'); s.bezier_points.add(len(pts)-1)
+        for b,p in zip(s.bezier_points,pts): b.co=p; b.handle_left_type=b.handle_right_type='AUTO'
+    else:
+        s=c.splines.new('POLY'); s.points.add(len(pts)-1)
+        for b,p in zip(s.points,pts): b.co=(*p,1)
+    o=bpy.data.objects.new(name,c); col.objects.link(o); c.materials.append(MAT[m]); o.parent=parent; return o
+def ball(name,r,at,m,sc3=(1,1,1),rot=(0,0,0),parent=None,cut=None):
+    me=bpy.data.meshes.new(name); bm=bmesh.new(); bmesh.ops.create_uvsphere(bm,u_segments=24,v_segments=16,radius=r)
+    if cut is not None: bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=(0,0,cut),plane_no=(0,0,-1),clear_outer=True)
+    bm.to_mesh(me); bm.free(); o=bpy.data.objects.new(name,me); col.objects.link(o); o.scale=sc3; o.location=at; o.rotation_euler=rot; return finish(o,m,parent=parent)
+def empty(at,rot=(0,0,0)):
+    e=bpy.data.objects.new('e',None); col.objects.link(e); e.location=at; e.rotation_euler=rot; return e
