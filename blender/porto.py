@@ -394,3 +394,25 @@ box('silang',(.1,.03,.034),(-.3,-.055,.023),'krem',.008,seg=2,parent=e); box('si
 for x,z,m in((.33,.07,'merahJ'),(.27,.02,'emasJ')): bola(.034,(x,-.052,z),m,(1,.6,1),par=e)
 for x in(-.3,.3): bola(.035,(x,-.05,-.1),'hitamJ',(1,.5,1),par=e)
 mark('konsol',(2.79,2.98,TR))
+# bonsai di atas laci
+g,W=grup((2.79,2.66,3.08),20,1.04); box('pot',(.84,.52,.2),(0,0,.05),'navyJ',.04,seg=4,parent=g); rbox('bibirpot',(.92,.6,.055),.05,(0,0,.222),'navyJ',.018,parent=g)
+for x in(-.3,.3): box('kakipot',(.12,.44,.06),(x,0,0),'navyJ',.015,seg=2,parent=g)
+ball('lumut',.38,(0,0,.245),'lumut',(1.02,.6,.2),parent=g); bola(.08,(.24,-.14,.3),'batu',(1.2,1,.7),par=g); bola(.05,(.13,-.19,.29),'batu',(1.1,1,.7),par=g)
+garis([(-.1,0,.24),(.02,0,.4),(.1,-.02,.56),(-.02,0,.74),(-.1,.02,.9),(0,.02,1.06)],.075,'batangJ',g,(1.55,1.08,.9,.75,.6,.35),v=3); garis([(.08,-.02,.55),(.22,-.05,.62),(.34,-.05,.68)],.04,'batangJ',g,(1,.8,.5),v=2); garis([(-.03,0,.75),(-.2,-.05,.8),(-.33,-.06,.84)],.038,'batangJ',g,(1,.8,.5),v=2)
+RJ=random.Random(4)
+def awanan(x,y,z,s):
+    """Gumpalan daun: banyak bola pipih. Muka yang terkubur di bola lain dibuang."""
+    B=[(V((x,y,z)),V((.27,.21,.1))*s,0)]
+    for i in range(7): t=i*.9+RJ.random()*.3; r=(.1+RJ.random()*.025)*s; B.append((V((x+math.cos(t)*.17*s,y+math.sin(t)*.13*s,z+.045*s+RJ.random()*.02)),V((1.15,1.1,.75))*r,i%2))
+    for i in range(3): t=i*2.09+.5; B.append((V((x+math.cos(t)*.075*s,y+math.sin(t)*.06*s,z+.092*s)),V((1.15,1.1,.72))*.105*s,1))
+    bm=bmesh.new()
+    for j,(c,q,w) in enumerate(B):
+        b=bmesh.ops.create_icosphere(bm,subdivisions=3,radius=1)['verts']
+        for v in b: v.co=c+V((v.co.x*q.x,v.co.y*q.y,v.co.z*q.z))
+        dalam=lambda v:any(((v.co.x-a.x)/p.x)**2+((v.co.y-a.y)/p.y)**2+((v.co.z-a.z)/p.z)**2<.97 for i,(a,p,_) in enumerate(B) if i!=j)
+        fs={f for v in b for f in v.link_faces}; di={v:dalam(v) for v in b}
+        for f in fs: f.material_index=w; f.smooth=True
+        bmesh.ops.delete(bm,geom=[f for f in fs if all(di[v] for v in f.verts)],context='FACES')
+    me=bpy.data.meshes.new('awanan'); bm.to_mesh(me); bm.free(); me.materials.append(MAT['daunJ1']); me.materials.append(MAT['daunJ2']); o=bpy.data.objects.new('awanan',me); col.objects.link(o); o.parent=g
+for a in((.36,-.05,.73,.8),(-.36,-.06,.89,.86),(.03,.02,1.13,1.02)): awanan(*a)
+mark('bonsai',(2.79,2.66,3.08))
