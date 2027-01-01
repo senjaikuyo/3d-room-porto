@@ -5,9 +5,11 @@ import { ikon, hati } from './ikon.js';
 import { pasangKomentar, HALAMAN } from './komentar.js';
 import { gambarKarya, deretLogo } from './panel.js';
 import { suara } from './suara.js';
+import { el, tautan } from './el.js';
+import { kamera } from './app-kamera.js';
+import { musik } from './app-musik.js';
+import { github } from './app-github.js';
 
-const el = (t, p = {}, ...a) => { const e = Object.assign(document.createElement(t), p); e.append(...a); return e; };
-const tautan = (label, url) => el('a', { className: 'buka', href: url, target: '_blank', rel: 'noopener', textContent: label });
 const paragraf = a => a.map(t => el('p', { textContent: t }));
 const gambar = isi => `<svg viewBox="0 0 48 48" aria-hidden="true">${isi}</svg>`;
 const LOGO = {
@@ -16,15 +18,18 @@ const LOGO = {
   tentang: gambar('<rect x="4" y="9" width="40" height="30" rx="4" fill="#FFF8EC"/><path d="M4 13a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v3H4z" fill="#A8485A"/><circle cx="16" cy="25" r="4.500" fill="#6B2F3C"/><path d="M8.500 35c.5-7 14.500-7 15 0z" fill="#6B2F3C"/><path d="M28 23h11v2.500H28zM28 29h8v2.500h-8z" fill="#D9B98F"/>'),
   kontak: gambar('<rect x="4" y="10" width="40" height="29" rx="4" fill="#FFF8EC"/><path d="M5.500 37.500 20 24h8l14.500 13.500A4 4 0 0 1 40 39H8a4 4 0 0 1-2.500-1.500z" fill="#F0DABB"/><path d="M5.200 11.200A4 4 0 0 1 8 10h32a4 4 0 0 1 2.800 1.200L27 26.500a4.300 4.300 0 0 1-6 0z" fill="#E6C595"/><circle cx="24" cy="25" r="4.600" fill="#C23B2C"/>'),
   komentar: gambar('<path d="M10 6h28a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H24l-9.500 7.500V36H10a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="#A8485A"/><path d="M17.500 15v12.500M30.500 17c0 6.500-13 3.500-13 9" fill="none" stroke="#FFF8EC" stroke-width="2.800" stroke-linecap="round"/><circle cx="17.500" cy="14" r="3.400" fill="#F3BE63"/><circle cx="30.500" cy="15.500" r="3.400" fill="#F3BE63"/><circle cx="17.500" cy="28.500" r="3.400" fill="#F3BE63"/>'),
+  kamera: gambar('<rect x="4" y="13" width="40" height="27" rx="5" fill="#6B2F3C"/><path d="M16 13l3-5h10l3 5z" fill="#6B2F3C"/><path d="M4 20h40v6H4z" fill="#A8485A"/><circle cx="24" cy="27" r="9.500" fill="#FFF8EC"/><circle cx="24" cy="27" r="6" fill="#34466B"/><circle cx="22" cy="25" r="1.800" fill="#FFF8EC"/><circle cx="38" cy="17" r="1.800" fill="#F3BE63"/>'),
+  musik: gambar('<rect x="4" y="10" width="40" height="28" rx="4" fill="#C4812F"/><rect x="9" y="14" width="30" height="15" rx="3" fill="#FFF8EC"/><circle cx="17" cy="21.500" r="4" fill="#6B2F3C"/><circle cx="31" cy="21.500" r="4" fill="#6B2F3C"/><circle cx="17" cy="21.500" r="1.500" fill="#FFF8EC"/><circle cx="31" cy="21.500" r="1.500" fill="#FFF8EC"/><path d="M13 38l2.500-6h17L35 38z" fill="#8A5A1F"/>'),
+  github: gambar('<rect x="5" y="7" width="38" height="34" rx="6" fill="#FFF8EC"/><path fill="#F0D6A8" d="M11 13h6v6h-6zM31 21h6v6h-6zM11 29h6v6h-6z"/><path fill="#D99A4A" d="M21 13h6v6h-6zM11 21h6v6h-6zM31 29h6v6h-6z"/><path fill="#8C3A4A" d="M31 13h6v6h-6zM21 21h6v6h-6zM21 29h6v6h-6z"/>'),
   catatan: gambar('<rect x="9" y="5" width="31" height="38" rx="3.500" fill="#4F8644"/><rect x="13" y="5" width="27" height="38" rx="3" fill="#FFF8EC"/><path d="M18 14h17v2.300H18zM18 21h17v2.300H18zM18 28h11v2.300H18z" fill="#C9AE8B"/><path d="M6.500 12h6v2.600h-6zM6.500 22.500h6v2.600h-6zM6.500 33h6v2.600h-6z" fill="#6E5148"/>'),
   terminal: gambar('<rect x="4" y="8" width="40" height="32" rx="5" fill="#33232F"/><path d="M4 13a5 5 0 0 1 5-5h30a5 5 0 0 1 5 5v2H4z" fill="#5A4052"/><path d="m11 21 6 5-6 5" fill="none" stroke="#F3BE63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 31h10" stroke="#FFF8EC" stroke-width="3" stroke-linecap="round"/>'),
   setelan: gambar('<rect x="5" y="7" width="38" height="34" rx="6" fill="#8FA6C4"/><path d="M12 16h24M12 24h24M12 32h24" stroke="#FFF8EC" stroke-width="3" stroke-linecap="round"/><circle cx="19" cy="16" r="4" fill="#34466B"/><circle cx="31" cy="24" r="4" fill="#34466B"/><circle cx="16" cy="32" r="4" fill="#34466B"/>'),
 };
-const NAMA = { proyek: 'Proyek', inside: 'Inside Co', tentang: 'Tentang', kontak: 'Kontak', komentar: 'Komentar', catatan: 'Catatan', terminal: 'Terminal', setelan: 'Setelan' };
+const NAMA = { proyek: 'Proyek', inside: 'Inside Co', tentang: 'Tentang', kontak: 'Kontak', komentar: 'Komentar', kamera: 'Kamera', musik: 'Musik', github: 'GitHub', catatan: 'Catatan', terminal: 'Terminal', setelan: 'Setelan' };
 const KUNCI = 'catatan', CONTOH = 'Tulis apa saja di sini. Catatanmu tersimpan di browser ini saja.';
 const simpanan = { ambil() { try { return localStorage.getItem(KUNCI); } catch { return null; } }, taruh(t) { try { localStorage.setItem(KUNCI, t); } catch { /* penyimpanan diblokir: catatan hilang saat halaman ditutup */ } } };
 
-export function nyalakan({ gambar: foto, nomor, pilih, waktu }) {
+export function nyalakan({ gambar: foto, nomor, pilih, waktu, potret, sudut }) {
   const meja = el('div', { className: 'meja' }), bar = el('div', { className: 'bar' }), tugas = el('div', { className: 'tugas' }), jam = el('time');
   const os = el('div', { id: 'os', tabIndex: -1 }, meja, bar); os.setAttribute('role', 'dialog'); os.setAttribute('aria-modal', 'true'); os.setAttribute('aria-label', 'Laptop Afif');
   const ada = {}, dibuka = Date.now(); let z = 1, aktif = null, sempit = false, mati;
@@ -47,14 +52,14 @@ export function nyalakan({ gambar: foto, nomor, pilih, waktu }) {
     inside() { const p = isi.proyek.daftar.find(p => p.nama === isi.inside.kartu), a = rincian(p); if (a[0].tagName !== 'IMG') a.unshift(el('div', { className: 'layar-konsol', innerHTML: hati })); return el('article', { className: 'game' }, ...a); },
     tentang: () => el('article', {}, ...paragraf(isi.tentang.paragraf), el('h2', { textContent: isi.skill.judul }), el('dl', {}, ...isi.skill.kelompok.flatMap(k => [el('dt', { textContent: k.nama }), el('dd', { textContent: k.isi })]))),
     kontak: () => el('article', {}, deretLogo(isi.kontak.ikon)),
-    komentar,
+    komentar, kamera: () => kamera({ potret, sudut }), musik, github,
     catatan() { const t = el('textarea', { value: simpanan.ambil() ?? '', placeholder: CONTOH, ariaLabel: 'Catatan', spellcheck: false }); t.oninput = () => simpanan.taruh(t.value); return t; },
     terminal,
     setelan() {
       const saklar = (label, nyala, ubah) => { const i = el('input', { type: 'checkbox', checked: nyala }); i.setAttribute('role', 'switch'); i.onchange = () => ubah(i.checked); return el('label', { className: 'saklar' }, label, i); };
       const pilihan = foto.map((f, i) => { const b = el('button', { type: 'button', ariaLabel: `Wallpaper ${i + 1}` }); b.style.backgroundImage = `url("${f}")`; b.setAttribute('aria-pressed', i === nomor); b.onclick = () => { pilih(i); latar(i); pilihan.forEach((x, n) => x.setAttribute('aria-pressed', n === i)); }; return b; });
-      return el('article', {}, el('h2', { textContent: 'Wallpaper' }), el('div', { className: 'pilihan' }, ...pilihan), el('h2', { textContent: 'Kamar' }),
-        saklar('Mode malam', waktu.malam, () => waktu.ganti()), saklar('Suara', suara.nyala, v => suara.atur(v)));
+      const bunyi = saklar('Suara', suara.nyala, v => suara.atur(v)), a = el('article', {}, el('h2', { textContent: 'Wallpaper' }), el('div', { className: 'pilihan' }, ...pilihan), el('h2', { textContent: 'Kamar' }),
+        saklar('Mode malam', waktu.malam, () => waktu.ganti()), bunyi); a.lepas = suara.saatBerubah(v => { bunyi.lastChild.checked = v; }); return a;
     },
   };
   function komentar() {
@@ -92,8 +97,8 @@ export function nyalakan({ gambar: foto, nomor, pilih, waktu }) {
   const berikut = () => { aktif = null; const n = Object.entries(ada).filter(([, v]) => !v.el.hidden).sort((a, b) => b[1].el.style.zIndex - a[1].el.style.zIndex)[0]?.[0]; for (const v of Object.values(ada)) { v.el.classList.remove('depan'); v.tombol.removeAttribute('aria-current'); } if (n) depan(n); else os.focus({ preventScroll: true }); };
   const KELUAR = [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(24px) scale(.94)' }];
   async function kecilkan(n) { const j = ada[n]; await gerak(j.el, KELUAR, 140); j.el.hidden = true; berikut(); }
-  const lepasIsi = j => j.el.querySelector('article')?.lepas?.();
-  async function tutup(n) { const j = ada[n]; delete ada[n]; lepasIsi(j); j.tombol.remove(); await gerak(j.el, KELUAR, 140); j.el.remove(); berikut(); }
+  const lepasIsi = (j, ditutup) => j.el.querySelector('article')?.lepas?.(ditutup); // ditutup = lewat tombol X, bukan karena pulang ke kamar
+  async function tutup(n) { const j = ada[n]; delete ada[n]; lepasIsi(j, true); j.tombol.remove(); await gerak(j.el, KELUAR, 140); j.el.remove(); berikut(); }
   function buka(n) {
     const lama = ada[n]; suara.bunyi('klik');
     if (lama) { const tadi = lama.el.hidden; lama.el.hidden = false; depan(n); if (tadi) gerak(lama.el, [...KELUAR].reverse(), 180); return fokus(lama.el); }
@@ -122,5 +127,5 @@ export function nyalakan({ gambar: foto, nomor, pilih, waktu }) {
   const esc = e => { if (e.key === 'Escape') mati(); }; addEventListener('keydown', esc);
   let penjaga; try { penjaga = new CloseWatcher(); penjaga.onclose = () => mati(); } catch { /* browser lama: cukup Esc */ }
   document.body.append(os); os.focus({ preventScroll: true });
-  return { el: os, mulai: buka, sempit: v => { sempit = v; os.classList.toggle('sempit', v); }, selesai: selesai.then(() => { clearInterval(d); Object.values(ada).forEach(lepasIsi); removeEventListener('keydown', esc); penjaga?.destroy(); os.inert = true; suara.bunyi('tutup'); }) };
+  return { el: os, mulai: buka, sempit: v => { sempit = v; os.classList.toggle('sempit', v); }, selesai: selesai.then(() => { clearInterval(d); Object.values(ada).forEach(j => lepasIsi(j)); removeEventListener('keydown', esc); penjaga?.destroy(); os.inert = true; suara.bunyi('tutup'); }) };
 }

@@ -6,7 +6,7 @@ import { LAYAR } from './layar.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), { miring, pusat } = LAYAR;
 const tegak = V(0, Math.sin(miring), Math.cos(miring)), atas = V(0, Math.cos(miring), -Math.sin(miring));
 
-export function buatLaptop({ k, keadaan, sentuh, minta, layar, waktu }) {
+export function buatLaptop({ k, keadaan, sentuh, minta, layar, potret, waktu }) {
   const { kamera, kendali } = k, alat = document.querySelector('#alat');
   let modul; const siapkan = () => modul ??= import('./os.js');
   const sempit = () => innerWidth < 700 || innerHeight < 480;
@@ -30,7 +30,7 @@ export function buatLaptop({ k, keadaan, sentuh, minta, layar, waktu }) {
     };
     await Promise.all([gsap.to(t, { k: 1, duration: 1.7, ease: 'power2.inOut', onUpdate: taruh }), gsap.to(alat, { autoAlpha: 0, duration: 0.3 }), gambar.kunci()]); taruh();
 
-    const os = (await siapkan()).nyalakan({ gambar: gambar.gambar(), nomor: gambar.nomor, pilih: gambar.pilih, waktu });
+    const os = (await siapkan()).nyalakan({ gambar: gambar.gambar(), nomor: gambar.nomor, pilih: gambar.pilih, waktu, potret, sudut: () => ({ sasaran, arah: asal.clone().normalize(), jauh: asal.length() / jauh }) });
     const pas = () => { taruh(); Object.assign(os.el.style, Object.fromEntries(Object.entries(sempit() ? penuh() : kotakLayar()).map(([n, v]) => [n, `${v}px`]))); os.sempit(sempit()); };
     pas(); if (sempit()) gsap.from(os.el, { ...kotakLayar(), duration: 0.45, ease: 'power2.inOut', onComplete: pas });
     addEventListener('resize', pas);

@@ -28,10 +28,18 @@ export async function siapkan({ kanvas, muat, waktu, kemajuan }) {
   }
   const sekali = () => { if (!jalan) { jalan = true; sampai = 0; requestAnimationFrame(putar); } };
   kendali.addEventListener('change', minta); kendali.addEventListener('start', minta);
-  const sesuaikan = () => {
-    const l = innerWidth, t = innerHeight; if (!l || !t) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(l, t, false); ukur(l, t); minta();
-  };
+  const ukuran = () => { renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight, false); };
+  const sesuaikan = () => { if (!innerWidth || !innerHeight) return; ukuran(); ukur(innerWidth, innerHeight); minta(); };
+  // Menggambar kamar dari kamera lain ke kanvas 2D. Layarnya langsung digambar ulang sebelum sempat tampil, jadi tidak berkedip.
+  function potret(lain, kertas) {
+    if (putus) return false;
+    const g = renderer.domElement, besar = kertas.width > g.width || kertas.height > g.height;
+    if (besar) { renderer.setPixelRatio(1); renderer.setSize(kertas.width, kertas.height, false); }
+    const r = renderer.getPixelRatio(); renderer.setViewport(0, 0, kertas.width / r, kertas.height / r); renderer.render(adegan, lain);
+    kertas.getContext('2d').drawImage(g, 0, g.height - kertas.height, kertas.width, kertas.height, 0, 0, kertas.width, kertas.height);
+    if (besar) ukuran(); else renderer.setViewport(0, 0, innerWidth, innerHeight);
+    renderer.render(adegan, kamera); return true;
+  }
   addEventListener('resize', sesuaikan);
   kanvas.addEventListener('webglcontextlost', () => { putus = true; });
   kanvas.addEventListener('webglcontextrestored', () => kamar.pulihkan().then(() => { putus = false; minta(); }, () => location.reload()));
@@ -62,7 +70,7 @@ export async function siapkan({ kanvas, muat, waktu, kemajuan }) {
     },
   });
   const layar = pasangLayar(kamar.benda.laptop, sekali);
-  const laptop = buatLaptop({ k, keadaan, sentuh, minta, layar, waktu: { get malam() { return malam; }, ganti: gantiWaktu } });
+  const laptop = buatLaptop({ k, keadaan, sentuh, minta, layar, potret, waktu: { get malam() { return malam; }, ganti: gantiWaktu } });
   // Semua bahan dan tekstur disiapkan selagi layar Start masih menutupi, jadi perpindahannya tidak tersendat.
   await renderer.compileAsync(adegan, kamera); renderer.render(adegan, kamera);
   if (new URLSearchParams(location.search).has('uji')) window.porto = { renderer, kamera, kendali, sentuh, kamar, adegan, laptop, minta, mulai: false, get frame() { return frame; }, get malam() { return malam; } };

@@ -10,7 +10,7 @@ const pasang = (b, n) => { b.innerHTML = ikon(n); };
 pasang($('#t-suara'), 'senyap'); pasang($('#t-waktu'), 'siang'); pasang($('#t-menu'), 'menu'); pasang($('.tutup'), 'silang');
 $('#t-menu').onclick = () => buka('menu');
 $('#t-suara').onclick = () => suara.atur(!suara.nyala);
-suara.berubah = nyala => { $('#t-suara').setAttribute('aria-pressed', nyala); pasang($('#t-suara'), nyala ? 'bunyi' : 'senyap'); };
+suara.saatBerubah(nyala => { $('#t-suara').setAttribute('aria-pressed', nyala); pasang($('#t-suara'), nyala ? 'bunyi' : 'senyap'); });
 const waktu = malam => { $('#t-waktu').setAttribute('aria-pressed', malam); pasang($('#t-waktu'), malam ? 'malam' : 'siang'); };
 // Selama layar Start tampil, yang di belakangnya tidak bisa dijangkau.
 $('#alat').inert = true;
