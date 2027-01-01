@@ -2,7 +2,7 @@
 let ctx, nyala = false;
 // Tiap nada: dari (Hz), ke (Hz), lama (detik), keras, bentuk, tunda (detik)
 const NADA = {
-  sentuh: [[420, 560, 0.07, 0.05, 'sine']], klik: [[900, 300, 0.05, 0.12, 'triangle']], buka: [[300, 620, 0.16, 0.1, 'sine']],
+  sentuh: [[420, 560, 0.07, 0.05, 'sine']], klik: [[900, 300, 0.05, 0.12, 'triangle']], tuts: [[1700, 800, 0.016, 0.03, 'triangle'], [210, 130, 0.055, 0.09, 'sine']], buka: [[300, 620, 0.16, 0.1, 'sine']],
   tutup: [[520, 260, 0.14, 0.1, 'sine']], geser: [[150, 110, 0.22, 0.16, 'triangle']], batu: [[210, 120, 0.09, 0.2, 'sine']],
   daun: [[240, 190, 0.1, 0.08, 'triangle'], [300, 230, 0.1, 0.05, 'triangle', 0.07]],
   koin: [[1320, 1320, 0.09, 0.05, 'triangle'], [1760, 1760, 0.24, 0.06, 'triangle', 0.08]],
@@ -13,11 +13,11 @@ export const suara = {
   berubah: null,
   get nyala() { return nyala; },
   atur(v) { nyala = v; if (v) { ctx ??= new AudioContext(); ctx.resume(); this.bunyi('klik'); } this.berubah?.(v); },
-  bunyi(jenis) {
+  bunyi(jenis, kali = 1) {
     if (!nyala || !ctx) return;
     for (const [dari, ke, lama, keras, bentuk, tunda = 0] of NADA[jenis]) {
       const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + tunda;
-      o.type = bentuk; o.frequency.setValueAtTime(dari, t); o.frequency.exponentialRampToValueAtTime(ke, t + lama);
+      o.type = bentuk; o.frequency.setValueAtTime(dari * kali, t); o.frequency.exponentialRampToValueAtTime(ke * kali, t + lama);
       g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(keras, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + lama);
       o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + lama + 0.02);
     }

@@ -8,6 +8,7 @@ import { buka, adaPanel } from './panel.js';
 import { suara } from './suara.js';
 import { pasangLayar } from './layar.js';
 import { buatLaptop } from './laptop.js';
+import { pasangTuts } from './tuts.js';
 
 export async function siapkan({ kanvas, muat, waktu, kemajuan }) {
   const renderer = new THREE.WebGLRenderer({ canvas: kanvas, antialias: true, powerPreference: 'high-performance' });
@@ -88,7 +89,7 @@ export async function siapkan({ kanvas, muat, waktu, kemajuan }) {
     const pendaratan = gsap.to(q, { s: 0, duration: 2.6, delay: 0.9, ease: 'power3.out', onUpdate: jauh }).then(() => { removeEventListener('resize', ubah); keadaan.terbang = false; kendali.enabled = true; minta(); });
     await datang;
     sepi = true; if (window.porto) window.porto.mulai = true; minta();
-    laptop.siapkan();
+    laptop.siapkan(); senggang().then(() => { const t = pasangTuts(kamar.benda.keyboard, minta); if (window.porto) window.porto.tuts = t; });
     if (aplikasi) { tujuan = aplikasi; await pendaratan; sentuh.tekan('laptop'); }
   }
   return { mulai };
