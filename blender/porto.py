@@ -38,7 +38,7 @@ picture('alas_naga','alas.png',1/3.75,1/1.5,.5,.5); picture('kain','gorden.png',
 mat('dinding','#E9CDA6',.8); mat('panel','#F3E9DB',.7); wood('kayu','#97552C','#AC6A3C'); wood('kayuY','#97552C','#AC6A3C','Y'); wood('kayuZ','#97552C','#AC6A3C','Z'); wood('meja','#BC8648','#CB985B')
 mat('emas','#D8922A',.8); mat('marun','#96304A'); mat('gelap','#3D3646',.6); mat('gelap2','#544B5E',.65); mat('navy','#2F3D66',.85); mat('awan','#E6D2AC')
 mat('abu','#ABA3A8'); mat('laci','#EDDDBE'); mat('muka','#B98052'); mat('biru','#3F74B4'); mat('hijau','#7E9B5C'); mat('daun','#5F8F45'); mat('rumput','#7C9A50',.9); mat('batu','#C9BFB0',.85); mat('alas','#B5A797',.85)
-mat('kenop','#E0A63C',.6); mat('kertas','#F3E7CF'); mat('layar','#2C2A40',.5,.5); mat('huruf','#4A2320'); mat('t1','#F2C46B',.6,1.1); mat('t2','#EADFD3',.6,.9); mat('t3','#86B4E0',.6,1.0); mat('cahaya','#FFD08A',.5,7); mat('latar','#DDC3A6',1)
+mat('kenop','#E0A63C',.6); mat('kertas','#F3E7CF'); mat('layar','#2C2A40',.5,.5); mat('huruf','#2A1110'); mat('t1','#F2C46B',.6,1.1); mat('t2','#EADFD3',.6,.9); mat('t3','#86B4E0',.6,1.0); mat('cahaya','#FFD08A',.5,7); mat('latar','#DDC3A6',1)
 # ---------- helpers
 def finish(o,m,bev=0,seg=3,ang=35,parent=None):
     if m: o.data.materials.append(MAT[m])
@@ -283,12 +283,15 @@ mark('daun_2',(4.4,.5,GZ))
 # ---------- signpost, parallel to the left wall
 PX,PY=-3.85,-2.85
 box('tiang',(.24,.24,5.5),(PX,PY,GZ-.1),'kayuZ',.06)
-F=next((p for p in('C:/Windows/Fonts/ARLRDBD.TTF','C:/Windows/Fonts/segoeuib.ttf') if os.path.exists(p)),None); font=bpy.data.fonts.load(F) if F else None
-for i,(t,tl) in enumerate((('Proyek',3),('Tentang',-3),('Kontak',2))):
+# Huruf papan sama dengan judul di web. Disalin dulu ke folder sementara, karena Blender menolak alamat yang terlalu panjang.
+import shutil
+F=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../node_modules/@fontsource/cherry-bomb-one/files/cherry-bomb-one-latin-400-normal.woff2'))
+font=bpy.data.fonts.load(shutil.copy('\\\\?\\'+F if os.name=='nt' else F,os.path.join(bpy.app.tempdir,'papan.woff2')))
+for i,(t,tl) in enumerate((('Projects',3),('About',-3),('Contact',2))):
     mark('diam'); e=empty((PX+.2,PY,3.6-i*.98),(R(tl),0,0)); box('papanN',(.16,1.95,.74),(0,0,-.37),'kayuY',.05,parent=e)
-    c=bpy.data.curves.new('teks','FONT'); c.body=t; c.size=.46; c.align_x='CENTER'; c.align_y='CENTER'; c.extrude=.018; c.bevel_depth=.006; c.bevel_resolution=1; c.resolution_u=4
-    if font: c.font=font
-    o=bpy.data.objects.new('teks',c); col.objects.link(o); c.materials.append(MAT['huruf']); o.parent=e; o.location=(.1,0,.0); o.rotation_euler=(R(90),0,R(90)); mark(('papan_proyek','papan_tentang','papan_kontak')[i],(PX,PY,3.6-i*.98))
+    c=bpy.data.curves.new('teks','FONT'); c.body=t; c.size=.53; c.align_x='CENTER'; c.align_y='CENTER'; c.extrude=.018; c.bevel_depth=.006; c.bevel_resolution=1; c.resolution_u=4
+    c.font=font
+    o=bpy.data.objects.new('teks',c); col.objects.link(o); c.materials.append(MAT['huruf']); o.parent=e; o.location=(.1,0,.035); o.rotation_euler=(R(90),0,R(90)); mark(('papan_proyek','papan_tentang','papan_kontak')[i],(PX,PY,3.6-i*.98))
 # ---------- tanaman tambahan (31 Des 2026). Ditaruh paling akhir supaya pola kayu benda lain tidak berubah
 TANAM=set()
 def tulip(n,x,y,isi):
