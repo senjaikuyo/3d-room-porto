@@ -25,3 +25,21 @@ for name,os_ in(('ruang',far),('area_meja',near)):
 FAR=['ruang','gorden_1','gorden_2','kursi_atas','laci_1','laci_2','laci_3','papan_proyek','papan_tentang','papan_kontak','daun_1','daun_2','monstera_taman','daun_4','tulip_1','tulip_2','tulip_3','semak_1','semak_2','lonceng']+[f'batu_{i}' for i in range(1,6)]
 NEAR=['area_meja','laptop','keyboard','mouse','lampu','sampah','sampah_tutup','kotak_pos','surat','daruma','kucing','kucing_tangan','konsol','bonsai']+[f'buku_{i:02d}' for i in range(1,14)]
 SETS={'kamar':[O[n] for n in FAR],'meja':[O[n] for n in NEAR],'latar':[O['latar']]}
+# ---------- latar: cukup piringan datar
+g=O['latar']; z=-1.6
+# ---------- buang sisi yang tidak akan pernah menghadap kamera (batas putar di web: lihat src/kamera.js)
+cams=[V((-.3,.8,2.2))+V((math.cos(R(e))*math.cos(R(a)),math.cos(R(e))*math.sin(R(a)),math.sin(R(e))))*d for a in range(-92,3,9) for e in(3,20,40,62) for d in(7,40)]+[V((-.4,2.2,3.8))+V((math.cos(R(e))*math.cos(R(a)),math.cos(R(e))*math.sin(R(a)),math.sin(R(e))))*4.5 for a in range(-92,3,9) for e in(3,25,50,62)]
+import bmesh
+ALAS={'laptop','keyboard','sampah','area_meja','mouse','kotak_pos','kucing','konsol','bonsai'}|{f'buku_{i:02d}' for i in range(1,14)}
+SPIN={'monstera_taman','kursi_atas','laci_1','laci_2','laci_3','sampah_tutup','mouse','surat','daruma','kucing_tangan','lonceng'}
+cut=0
+for s in('kamar','meja'):
+    for o in SETS[s]:
+        bm=bmesh.new(); bm.from_mesh(o.data); mw=o.matrix_world; dead=[]
+        for f in bm.faces:
+            if o.name in ALAS and f.normal.z<-.9 and (o.name!='area_meja' or 2.74<(mw@f.verts[0].co).z<3.2): dead.append(f); continue
+            if o.name in SPIN: continue
+            n=f.normal; c=[mw@v.co for v in f.verts]
+            if not any(n.dot(k-c[0])>-.02*(k-c[0]).length for k in cams): dead.append(f)
+        cut+=len(dead); bmesh.ops.delete(bm,geom=dead,context='FACES'); bm.to_mesh(o.data); bm.free()
+print('BUANG',cut)
