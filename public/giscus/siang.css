@@ -104,3 +104,18 @@ main .gsc-loading-image {
 main, main button, main textarea, main input { font-family: Mali, "Segoe UI", sans-serif; }
 main { font-size: 15px; --color-fg-default: #3B2A2A; --color-fg-muted: #6E5148; --color-fg-subtle: #6E5148; --color-canvas-default: #FFF4E6; --color-canvas-overlay: #FFF4E6; --color-canvas-inset: #FFFAF2; --color-canvas-subtle: #FBE9D0; --color-border-default: #C9A07F; --color-border-muted: #C9A07F; --color-accent-fg: #6B2F3C; --color-accent-emphasis: #C9A07F; --color-btn-text: #6B2F3C; --color-btn-bg: #F0CFA0; --color-btn-border: #C9A07F; --color-btn-hover-bg: #E8BF86; --color-btn-hover-border: #C9A07F; --color-btn-active-bg: #E8BF86; --color-btn-active-border: #C9A07F; --color-btn-selected-bg: #E8BF86; --color-btn-primary-text: #6B2F3C; --color-btn-primary-bg: #F0CFA0; --color-btn-primary-border: #C9A07F; --color-btn-primary-hover-bg: #E8BF86; --color-btn-primary-hover-border: #C9A07F; --color-btn-primary-selected-bg: #E8BF86; --color-btn-primary-disabled-text: #6E5148; --color-btn-primary-disabled-bg: #FBE9D0; --color-btn-primary-disabled-border: #C9A07F; --color-segmented-control-bg: #FBE9D0; --color-segmented-control-button-bg: #FFF4E6; --color-segmented-control-button-selected-border: #C9A07F; }
 main .gsc-loading-image { background-image: none; }
+
+/* Dua tampilan di jendela Comments: daftar komentar, atau tempat menulis kalau berkas ini dipanggil dengan akhiran #tulis. */
+:root:not(:has(link[href$="#tulis"])) .gsc-comments > .gsc-comment-box, :root:has(link[href$="#tulis"]) .gsc-timeline { display: none; }
+main .gsc-comments:has(.gsc-comment) > .gsc-header, :root:has(link[href$="#tulis"]) .gsc-comments:has(> .gsc-comment-box) > .gsc-header { display: none; }
+main .gsc-comments > .gsc-comment-box { margin: 0; border: 0; background: none; }
+main .gsc-comments > .gsc-comment-box > .gsc-comment-box-tabs, main .gsc-comments > .gsc-comment-box .gsc-comment-box-textarea-extras { display: none; }
+main .gsc-comments > .gsc-comment-box > .gsc-comment-box-main { margin: 0 0 12px; }
+main .gsc-comments > .gsc-comment-box > .gsc-comment-box-bottom { margin: 0; }
+main .gsc-comments > .gsc-comment-box textarea { display: block; min-height: 190px; padding: 12px 14px; border-bottom-style: solid; border-radius: 12px; }
+main .gsc-comments > .gsc-comment-box .btn-primary { padding: 9px 18px; font-weight: 700; }
+main .gsc-comments > .gsc-comment-box .btn-primary, main .gsc-comment > div { border-radius: 12px !important; }
+main .gsc-comment .gsc-reply-box, main .gsc-comment .gsc-replies:last-child { border-radius: 0 0 10px 10px !important; }
+main textarea::placeholder { color: var(--color-fg-muted); opacity: 1; }
+/* HP yang dimiringkan: kotaknya dipendekkan supaya tombolnya tetap kelihatan. */
+@media (min-width: 600px) and (pointer: coarse) { main .gsc-comments > .gsc-comment-box textarea { min-height: 104px; } }

@@ -47,7 +47,8 @@
 #os.sempit{background-size:auto,cover;background-position:0 0,67% 50%}.sempit .pulang span{display:none}#os.sempit .pulang{width:46px;height:42px;padding:0;justify-content:center}
 @media (max-height:520px) and (min-width:601px){.sempit .game{display:grid;grid-template-columns:40% minmax(0,1fr);column-gap:22px;align-content:start}.sempit .game>:first-child{grid-row:1/span 5;margin:0;align-self:start}.sempit .game>:not(:first-child){grid-column:2;justify-self:start}.sempit .game .hati{width:32%}}
 .berkas nav button{line-height:1.25;padding-block:9px}
-/* Bingkai giscus: tingginya mengikuti isinya, warnanya dari public/giscus/. */
+/* Comments: pilih membaca atau menulis. Bingkai giscus tingginya mengikuti isinya, warnanya dari public/giscus/. */
+.tab{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}#os .tab button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:2px solid var(--garis);border-radius:12px;font-weight:700}#os .tab svg{width:20px;height:20px}#os .tab [aria-pressed=true]{background:#F0CFA0;border-color:#F0CFA0;color:#6B2F3C}@media (hover:hover){#os .tab [aria-pressed=false]:hover{background:color-mix(in srgb,var(--pil) 45%,transparent)}}
 .giscus{position:relative;min-height:200px}.giscus iframe{display:block;width:100%;height:200px;border:0;opacity:0;color-scheme:light;transition:opacity .25s}.giscus.siap iframe{opacity:1}.giscus.siap .tunggu{display:none}.tunggu{position:absolute;inset:0;color:var(--teks2)}
 .tugas{overflow-x:auto;scrollbar-width:none}
 /* Tombol di dalam aplikasi, lalu Kamera, Musik, dan GitHub. */

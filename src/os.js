@@ -2,7 +2,7 @@
 import './os.css';
 import isi from './isi.json';
 import { ikon, hati } from './ikon.js';
-import { pasangKomentar, HALAMAN } from './komentar.js';
+import { komentar } from './komentar.js';
 import { gambarKarya, deretLogo } from './panel.js';
 import { suara } from './suara.js';
 import { el, tautan } from './el.js';
@@ -65,11 +65,6 @@ export function nyalakan({ gambar: foto, nomor, pilih, waktu, potret, sudut }) {
         saklar('Night mode', waktu.malam, () => waktu.ganti()), bunyi); a.lepas = suara.saatBerubah(v => { bunyi.lastChild.checked = v; }); return a;
     },
   };
-  function komentar() {
-    const wadah = el('div', { className: 'giscus' }, el('p', { className: 'tunggu', textContent: 'Loading comments' })), a = el('article', {}, wadah);
-    a.lepas = pasangKomentar(wadah, () => wadah.replaceChildren(el('p', { textContent: "Comments can't load here yet. You can still write one on GitHub." }), tautan('Open on GitHub', HALAMAN)));
-    return a;
-  }
   function terminal() {
     const keluar = el('div', { className: 'hasil' }), m = el('input', { ariaLabel: 'Terminal command', autocomplete: 'off', spellcheck: false }), TANDA = 'guest@senja:~$'; m.setAttribute('autocapitalize', 'off'); keluar.setAttribute('aria-live', 'polite');
     const kotak = el('div', { className: 'term' }, keluar, el('label', {}, el('span', { textContent: TANDA }), m)), tulis = (...t) => keluar.append(...t.map(x => el('p', { textContent: x })));
