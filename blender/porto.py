@@ -223,3 +223,17 @@ mark('mouse',(.8,1.6,D+.035))
 bx,by=1.02,2.85
 lathe('sampah',[(0,0),(.27,0),(.3,.03),(.322,.5),(.333,.51),(.334,.55),(.326,.56),(.33,.64),(.33,.66),(.3,.66),(.29,.5),(0,.5)],(bx,by,D),'abu'); mark('sampah',(bx,by,D))
 lathe('sampahT',[(0,.675),(.345,.675),(.345,.86),(.31,.93),(.2,.96),(0,.965)],(bx,by,D),'abu',bev=.0); rbox('ayun',(.36,.3,.02),.09,(bx,by-.02,D+.955),'laci',.008); mark('sampah_tutup',(bx,by+.33,D+.68))
+# lamp
+c0=V((1.75,3.0,D)); el=V((1.72,3.0,D+1.5)); hd=V((.7,2.82,D+2.02))
+box('jepit',(.28,.3,.12),c0,'gelap',.03); lathe('poros',[(0,0),(.085,0),(.085,.24),(0,.24)],c0+V((0,0,.1)),'gelap2',bev=.02); base=c0+V((0,0,.32))
+def arm(a,b):
+    d=(b-a).normalized(); s=d.cross(V((0,1,0))).normalized()*.062
+    for k in(-1,1): tube('lengan',[a+s*k,b+s*k],.033,'gelap')
+arm(base,el); arm(el,hd)
+for p,r in((base,.115),(el,.13),(hd,.115)): lathe('sendi',[(0,-.09),(r,-.09),(r,.09),(0,.09)],p,'gelap2',(R(90),0,0),32,.02); lathe('baut',[(0,.0),(.045,0),(.045,.03),(0,.03)],p+V((0,-.09,0)),'kenop',(R(90),0,0),20,.008)
+def spring(a,b,n=9):
+    d=b-a; z=d.normalized(); x_=z.cross(V((0,1,0))).normalized(); y_=z.cross(x_); tube('pegas',[a+d*(q/(n*8))+(x_*math.cos(q*math.pi/4)+y_*math.sin(q*math.pi/4))*.032 for q in range(n*8+1)],.0085,'abu')
+spring(base.lerp(el,.14),base.lerp(el,.46)); spring(el.lerp(hd,.14),el.lerp(hd,.42))
+lathe('sekrup',[(0,-.52),(.075,-.52),(.075,-.47),(.028,-.47),(.028,-.36),(0,-.36)],c0,'gelap2',k=20); box('jepitB',(.24,.26,.06),c0+V((0,0,-.42)),'gelap',.02)
+bar=empty(hd+V((-.9,-.04,.02)),(0,R(-3),0)); rbox('batang',(1.72,.24,.15),.06,(0,0,-.05),'gelap',.035,parent=bar); rbox('nyala',(1.56,.15,.02),.05,(0,0,-.062),'cahaya',.006,parent=bar); lathe('tombol',[(0,0),(.035,0),(.035,.02),(0,.02)],(.7,0,.098),'kenop',k=18,parent=bar)
+mark('lampu',c0)
