@@ -19,6 +19,14 @@
         "kecil": "APK untuk Android 7 ke atas"
       },
       {
+        "nama": "V-EX+",
+        "alat": "Next.js, Three.js, Laravel",
+        "teks": "Pameran virtual 3D untuk karya mahasiswa Polibatam, lanjutan V-EX. Dipakai di PBL Expo 2026 dan dibuat bersama tim.",
+        "tautan": "https://expo.polibatam.ac.id",
+        "label": "Buka situsnya",
+        "kecil": "expo.polibatam.ac.id"
+      },
+      {
         "nama": "Inside Co",
         "alat": "Game PC",
         "teks": "Kamu jadi CEO perusahaan oksigen yang mewarisi utang 10 juta dolar. Kerja jujur atau cari jalan pintas, asal tidak ketahuan asistenmu.",
