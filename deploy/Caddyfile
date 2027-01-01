@@ -10,7 +10,7 @@
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
-		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; font-src 'self'; frame-src https://giscus.app; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; font-src 'self'; frame-src https://giscus.app https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 		-Server
 	}
 	# Nama berkas di assets/ berubah tiap build, jadi boleh disimpan lama. Sisanya selalu ditanyakan ulang.
@@ -45,6 +45,6 @@
 	}
 	handle_errors {
 		header Cache-Control no-store
-		respond "Tidak ada halaman di sini." {err.status_code}
+		respond "There is no page here." {err.status_code}
 	}
 }

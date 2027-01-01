@@ -10,7 +10,7 @@ import { pasangLayar } from './layar.js';
 import { buatLaptop } from './laptop.js';
 import { pasangTuts } from './tuts.js';
 
-export async function siapkan({ kanvas, muat, waktu, kemajuan }) {
+export async function siapkan({ kanvas, muat, waktu, lagu, kemajuan }) {
   const renderer = new THREE.WebGLRenderer({ canvas: kanvas, antialias: true, powerPreference: 'high-performance' });
   const kecil = matchMedia('(pointer:coarse)').matches || (navigator.deviceMemory ?? 8) <= 4 || renderer.capabilities.maxTextureSize < 4096 || Math.min(screen.width, screen.height) < 700;
   const k = buatKamera(kanvas), { kamera, kendali, ukur, jaga } = k, adegan = new THREE.Scene();
@@ -56,7 +56,7 @@ export async function siapkan({ kanvas, muat, waktu, kemajuan }) {
       document.querySelector('meta[name=theme-color]').content = warna;
       gsap.to(kamar.warna.value, { r: w.r, g: w.g, b: w.b, duration: 0.8, ease: 'power1.inOut', onUpdate: minta });
       await gsap.to(kamar.campur, { value: malam ? 1 : 0, duration: 0.8, ease: 'power1.inOut', onUpdate: minta }); minta();
-    } catch (e) { console.warn('Mode malam belum bisa dimuat', e); } finally { pindah = mendesak = false; }
+    } catch (e) { console.warn('Night mode could not load', e); } finally { pindah = mendesak = false; }
   }
   document.querySelector('#t-waktu').onclick = gantiWaktu;
 
@@ -91,7 +91,7 @@ export async function siapkan({ kanvas, muat, waktu, kemajuan }) {
     gsap.timeline({ onComplete: () => muat.remove() }).set(muat, { transformPerspective: 1200 })
       .to(muat.querySelectorAll('button'), { autoAlpha: 0, duration: 0.2 }, 0)
       .to(muat, { scale: 0.52, duration: 0.95, ease: 'sine.inOut' }, 0.05)
-      .to(muat, { y: () => innerHeight * 1.3, rotationX: 32, rotationY: -14, rotationZ: -7, duration: 1, ease: 'power2.in' }, 0.55);
+      .to(muat, { y: () => innerHeight * 1.3, rotationX: 32, rotationY: -14, rotationZ: -7, duration: 1, ease: 'power2.in' }, 0.55).call(lagu, [], 0.9);
     // Ukuran jendela bisa berubah di tengah jalan: posisi pulangnya ikut dihitung lagi.
     const ubah = () => { pulang.copy(kamera.position); jauh(); }; addEventListener('resize', ubah);
     const pendaratan = gsap.to(q, { s: 0, duration: 2.6, delay: 0.9, ease: 'power3.out', onUpdate: jauh }).then(() => { removeEventListener('resize', ubah); keadaan.terbang = false; kendali.enabled = true; minta(); });
