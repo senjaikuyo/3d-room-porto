@@ -198,3 +198,17 @@ for i,l in enumerate((.2,.15,.22,.17,.2)): box('b',(l,.008,.035),(-.74+l/2,-.057
 for i,(o_,l,m) in enumerate(((0,.32,'t1'),(.08,.55,'t2'),(.08,.42,'t3'),(.16,.5,'t2'),(.16,.3,'t1'),(.08,.24,'t3'),(0,.62,'t2'),(.08,.36,'t1'))): box('b',(l,.008,.038),(-.33+o_+l/2,-.05,.95-i*.108),m,.004,parent=s)
 mark('laptop',(LX,LY,D+.38))
 tube('kabel',[(LX-.88,LY+.2,D+.44),(LX-1.2,LY+.28,D+.3),(LX-1.35,LY+.55,D+.1),(LX-1.35,DY1-.24,D+.0)],.028,'gelap',True)
+# keyboard
+mark('diam')
+e=empty((-.55,1.55,D+.035)); KW,KD=1.85,.76
+rbox('kb',(KW,KD,.13),.08,(0,0,0),'panel',.035,parent=e)
+u=.111; rows=[[1]*13,[1]*13+[1.0],[1.5]+[1]*12+[.5],[1.75]+[1]*11+[1.25],[1.25,1.25,1.25,5.5,1.25,1.25,1.25,1]]
+for r,row in enumerate(rows):
+    x=-KW/2+.095; tot=sum(row); f=(KW-.19)/14
+    for q,wk in enumerate(row):
+        m='gelap' if wk==5.5 or(r==2 and q==13) else 'laci' if wk!=1 else 'panel'
+        m='kenop' if r==0 and q==0 else m; o=rbox('k',(wk*f-.016,.108,.085),.022,(x+wk*f/2,KD/2-.13-r*.124,.115),m,.026,seg=2,parent=e); x+=wk*f
+lathe('kenop',[(0,0),(.062,0),(.062,.1),(0,.1)],(KW/2-.155,KD/2-.13,.125),'kenop',bev=.016,parent=e)
+for q in(-1,1): box('kakikb',(.2,.08,.03),(q*.7,.3,-.0),'gelap2',.01,parent=e)
+mark('keyboard',(-.55,1.55,D+.035))
+tube('kabelkb',[(-.2,2.05,D+.09),(-.2,2.3,D+.07),(-.2,2.75,D+.03),(-.2,DY1,D+.03)],.024,'gelap',True)
