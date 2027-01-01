@@ -15,5 +15,5 @@ if (process.argv[2] === 'mundur') {
     t.stdout.pipe(s.stdin); t.on('error', tidak); s.on('error', tidak); t.on('close', k => k && tidak(new Error(`tar ${k}`))); s.on('close', k => k ? tidak(new Error(`ssh ${k}`)) : ya());
   });
   // Tautan baru dipindah hanya kalau berkas pentingnya lengkap.
-  console.log(ssh(`set -e; cd ${DI}; test -s rilis/${nama}/index.html; test -s rilis/${nama}/kamar.bin; chmod -R a+rX rilis/${nama}; ln -sfn rilis/${nama} kini.baru; mv -T kini.baru kini; ls -1d rilis/2* | sort | head -n -3 | xargs -r rm -rf; echo "Terpasang: ${nama}"; du -sh rilis/${nama} | cut -f1`));
+  console.log(ssh(`set -e; cd ${DI}; test -s rilis/${nama}/index.html; test -s rilis/${nama}/kamar.bin; ls rilis/${nama}/assets/lagu-*/0.bin > /dev/null; chmod -R a+rX rilis/${nama}; ln -sfn rilis/${nama} kini.baru; mv -T kini.baru kini; ls -1d rilis/2* | sort | head -n -3 | xargs -r rm -rf; echo "Terpasang: ${nama}"; du -sh rilis/${nama} | cut -f1`));
 }

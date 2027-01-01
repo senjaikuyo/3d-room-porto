@@ -10,7 +10,7 @@ Almost everything reacts when you hover over it or click it, and nothing tells y
 
 ## Music
 
-"2:23 AM" starts when you press Start. The other two songs are in the Music app on the laptop.
+"2:23 AM" plays in the background from the moment you press Start. The other two songs are in the Music app on the laptop.
 
 | Song | By | From | Source |
 | --- | --- | --- | --- |
@@ -18,7 +18,10 @@ Almost everything reacts when you hover over it or click it, and nothing tells y
 | Color Your Night | Lotus Juice, Azumi Takahashi, ATLUS Sound Team | Persona 3 Reload | [YouTube](https://youtu.be/j9Sn1nFGQQ8) |
 | Mice on Venus | C418 | Minecraft Volume Alpha | [YouTube](https://youtu.be/DZ47H84Bc_Q) |
 
-The songs belong to their artists. They play through YouTube's own player, so there are no music files in this repo. YouTube asks for the player to stay visible while it plays, which is why there is a small video in the corner.
+The songs belong to their artists.
+
+- "2:23 AM" is [free to use on websites](https://opentracks.com/en/help/articles/license-usage/), but its [license](https://opentracks.com/en/help/articles/license/) does not allow handing it out as an audio file. That is why it is not in this repo. To add it, download Track 2 from OpenTracks and run `BL -b --factory-startup -P alat-lagu.py -- song.mp3`, where `BL` is `blender` 5.3.
+- The other two play through YouTube's own player. It loads only when you pick one of them, and YouTube asks for it to stay visible while it plays.
 
 ## How it works
 
