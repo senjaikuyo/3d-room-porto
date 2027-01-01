@@ -337,3 +337,5 @@ def monstera(n,x,y,z0,isi,mulai=.05,tebal=.045,piv=None):
     mark(n,piv or (x,y,z0)); TANAM.add(n)
 def pot(x,y,z,r,h,m):
     lathe('potbunga',[(0,0),(r*.74,0),(r*.93,h*.74),(r*1.06,h*.74),(r*1.06,h),(r*.9,h),(r*.86,h*.88),(0,h*.88)],(x,y,z),m,k=28,bev=.012*r/.25); lathe('tanahpot',[(0,h*.84),(r*.88,h*.84),(r*.88,h*.9),(0,h*.92)],(x,y,z),'gelap2',k=24)
+# taman luar
+monstera('monstera_taman',3.45,-2.62,GZ,((-100,.42,.62,.92,-24),(-12,.4,.8,.86,-20),(178,.42,.72,.86,-16),(80,.26,1.05,.76,20),(-48,.12,1.3,.92,-10)))
