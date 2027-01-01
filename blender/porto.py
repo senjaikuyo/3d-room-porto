@@ -237,3 +237,13 @@ spring(base.lerp(el,.14),base.lerp(el,.46)); spring(el.lerp(hd,.14),el.lerp(hd,.
 lathe('sekrup',[(0,-.52),(.075,-.52),(.075,-.47),(.028,-.47),(.028,-.36),(0,-.36)],c0,'gelap2',k=20); box('jepitB',(.24,.26,.06),c0+V((0,0,-.42)),'gelap',.02)
 bar=empty(hd+V((-.9,-.04,.02)),(0,R(-3),0)); rbox('batang',(1.72,.24,.15),.06,(0,0,-.05),'gelap',.035,parent=bar); rbox('nyala',(1.56,.15,.02),.05,(0,0,-.062),'cahaya',.006,parent=bar); lathe('tombol',[(0,0),(.035,0),(.035,.02),(0,.02)],(.7,0,.098),'kenop',k=18,parent=bar)
 mark('lampu',c0)
+# ---------- drawers
+QX,QY=2.79,2.68; o=box('laci',(1.26,1.48,2.95),(QX,QY,.03),'laci',.05,seg=4); box('laciT',(1.34,1.56,.13),(QX,QY,2.95),'laci',.045)
+for i in range(3):
+    c=box('rongga',(1.02,1.4,.78),(QX,QY-.1,.22+i*.92),None,0); c.hide_render=True; c.modifiers.clear(); bo=o.modifiers.new('bo','BOOLEAN'); bo.object=c; bo.solver='EXACT'; o.modifiers.move(len(o.modifiers)-1,i)
+mark('diam')
+for i in range(3):
+    z=.2+i*.92; rbox('muka',(1.06,.12,.82),.045,(QX,QY-.74,z),'muka',.035); rbox('gagang',(.42,.1,.09),.04,(QX,QY-.84,z+.56),'laci',.025)
+    box('dasar',(.94,1.2,.05),(QX,QY-.1,z+.06),'laci',.01); box('blk',(.94,.05,.5),(QX,QY+.48,z+.06),'laci',.01)
+    for s in(-1,1): box('sisiL',(.05,1.2,.5),(QX+s*.46,QY-.1,z+.06),'laci',.01)
+    mark(f'laci_{3-i}',(QX,QY-.74,z+.41))
