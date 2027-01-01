@@ -10,6 +10,8 @@ export const titikBenda = p => p.evaluate(() => {
   for (let y = 4; y < H; y += d) for (let x = 4; x < W; x += d) { if (document.elementFromPoint(x, y)?.id !== 'kanvas') continue; const n = porto.sentuh.cari(x, y, 0); if (n) (T[n] ??= []).push([x, y]); }
   return Object.fromEntries(Object.entries(T).map(([n, a]) => { const c = a.reduce((s, q) => [s[0] + q[0] / a.length, s[1] + q[1] / a.length], [0, 0]); return [n, a.sort((q, r) => Math.hypot(q[0] - c[0], q[1] - c[1]) - Math.hypot(r[0] - c[0], r[1] - c[1]))[0]]; }));
 });
+// Satu potongan 12 detik dengan cadangan 0,15 detik di kedua ujungnya: WAV 250 Hz, diacak seperti hasil alat-lagu.py.
+let wav; const nada = () => { if (wav) return wav; const n = 12.3 * 8000, b = Buffer.alloc(44 + n * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(8000, 24); b.writeUInt32LE(16000, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40); for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(16000 * Math.sin(2 * Math.PI * 250 * (i / 8000 - 0.15))), 44 + i * 2); for (let i = 0; i < b.length; i++) b[i] ^= i * 31 + 17; return wav = b; };
 const opsi_giscus = j => new URLSearchParams(j.split('?')[1]).get('tiruan');
 export async function buka(opsi = {}, jalur = '/?uji') {
   // ALAMAT=https://... menguji situs yang sudah tayang, bukan dist/ di laptop.
@@ -20,6 +22,8 @@ export async function buka(opsi = {}, jalur = '/?uji') {
   // Giscus ditiru supaya tes tidak bergantung pada internet. ctx.giscus mencatat alamat dan pesan yang dikirim web.
   if (!luar) { const mode = opsi_giscus(jalur); ctx.giscus = []; await ctx.exposeFunction('catatGiscus', x => { ctx.giscus.push(x); });
     await ctx.route('https://giscus.app/**', r => { ctx.giscus.push(r.request().url()); r.fulfill({ contentType: 'text/html', body: `<body style="margin:0;height:420px;background:transparent">komentar tiruan<script>const k=g=>parent.postMessage({giscus:g},'*');addEventListener('message',e=>catatGiscus(JSON.stringify(e.data)));${mode === 'rusak' ? "k({error:'giscus is not installed on this repository'})" : "k({resizeHeight:420});k({error:'Discussion not found'})"}</script>` }); }); }
+  // Lagu latar ditiru dengan satu nada yang tidak pernah putus. ctx.potong mencatat potongan yang diambil, ctx.lambat menunda sebagian, ctx.putus memutuskan jaringannya.
+  ctx.potong = []; ctx.lambat = {}; if (!luar && !laguAsli) await ctx.route('**/assets/lagu-*/*.bin', async r => { const k = r.request().url().match(/(\d+)\.bin$/)[1]; if (ctx.putus) return r.abort(); ctx.potong.push(k); await new Promise(f => setTimeout(f, ctx.lambat[k] ?? 0)); await r.fulfill({ contentType: 'application/octet-stream', body: nada() }).catch(() => {}); });
   // YouTube juga ditiru: pemutarnya menjawab perintah yang sama dengan aslinya. ctx.lagu mencatat alamat dan perintahnya. LAGU=asli memakai YouTube sungguhan.
   ctx.lagu = []; if (!laguAsli) { await ctx.exposeFunction('catatLagu', x => { ctx.lagu.push(x); });
     await ctx.route('https://www.youtube-nocookie.com/**', r => { ctx.lagu.push(r.request().url()); r.fulfill({ contentType: 'text/html', body: `<body style="margin:0;height:100vh;background:#16204a"><script>let jalan=false,t=0,id;const k=i=>parent.postMessage(JSON.stringify({event:'infoDelivery',info:i,id,channel:'widget'}),'*'),s=v=>{jalan=v;k({playerState:v?1:2,currentTime:t})};

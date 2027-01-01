@@ -40,7 +40,7 @@ async function malam() {
 }
 async function kotakLagu() { // di semua ukuran jendela, panel dan tombol X-nya tidak menutupi kotak lagu, dan semuanya ada di layar
   const { p, galat, tutup } = await buka({ viewport: { width: 1280, height: 800 } }); try {
-    await siap(p); await p.waitForTimeout(700);
+    await siap(p); await p.evaluate(() => porto.pemutar.putar(1)); await p.waitForSelector('#radio'); await p.waitForTimeout(700);
     for (const [l, t] of [[1280, 800], [1440, 900], [1920, 1080], [1024, 768], [1366, 650], [768, 1024], [390, 844], [844, 390], [667, 375]]) {
       await p.setViewportSize({ width: l, height: t }); await p.waitForTimeout(150); const salah = [];
       for (const n of ['menu', 'proyek', 'tentang', 'skill', 'kontak', 'inside']) {
