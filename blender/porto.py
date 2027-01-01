@@ -129,3 +129,21 @@ def curtain(name,y0,y1,tie,folds):
     for i in range(k): lathe('cincin',[(.075,-.03),(.1,-.03),(.1,.03),(.075,.03)],(X0+.34,y0+(y1-y0)*(i+.5)/k,6.12),'kenop',(R(90),0,0),24)
     mark('diam')
 curtain('gorden_1',-1.38,-.3,-1.2,5); curtain('gorden_2',1.2,2.38,2.15,5)
+# ---------- wall panels (back wall): one tile, repeated
+ts=1.06; pts=[(0,0),(.42,0),(1,0),(1,.36),(1,1),(.58,1),(0,1),(0,.64),(.3,.3),(.72,.24),(.52,.56),(.8,.72),(.24,.78),(.47,.86)]
+hz=[.05,.05,.05,.05,.05,.05,.05,.05,.36,.16,.06,.37,.2,.32]
+v2,_,tri,*_=geometry.delaunay_2d_cdt([V(p) for p in pts],[],[],0,1e-5)
+def hh(p): return hz[min(range(len(pts)),key=lambda i:(V(pts[i])-p).length)]
+for r in range(2):
+    for q in range(6):
+        k=(r*3+q*1)%4
+        vs=[]
+        for p in v2:
+            x,y=p.x-.5,p.y-.5
+            for _ in range(k): x,y=-y,x
+            d=hh(p)*.6
+            if -2.72+q*ts+x*ts>1.7 and 3.2+r*ts+y*ts<3.4: d=.03   # rata di belakang laci supaya tidak menembusnya
+            vs.append((x*ts,-d,y*ts))
+        o=mesh('panel',vs,tri); 
+        if o.data.polygons[0].normal.y>0: o.data.flip_normals()
+        o.data.materials.append(MAT['panel']); o.location=(-2.72+q*ts,Y1,3.2+r*ts)
