@@ -214,10 +214,10 @@ mark('keyboard',(-.55,1.55,D+.035))
 tube('kabelkb',[(-.2,2.05,D+.09),(-.2,2.3,D+.07),(-.2,2.75,D+.03),(-.2,DY1,D+.03)],.024,'gelap',True)
 # mouse
 mark('diam')
-e=empty((.8,1.6,D+.035),(0,0,R(8))); ball('mouse',.2,(0,0,0),'gelap',(.82,1.28,.86),parent=e,cut=0); lathe('roda',[(0,-.025),(.045,-.025),(.045,.025),(0,.025)],(0,-.12,.145),'kenop',(0,R(90),0),20,.008,parent=e)
-P_=[(0,-.2*1.28*math.cos(a),.2*.86*math.sin(a)+.0015) for a in[.18+q*.11 for q in range(11)]]; tube('garis',P_,.0045,'gelap2',parent=e)
-P_=[(.2*.82*math.sin(a),-.055,.2*.86*.965*math.cos(a)+.0015) for a in[-1.35+q*.18 for q in range(16)]]; tube('garis',P_,.0045,'gelap2',parent=e)
-for q in(-.02,.06): box('sampingM',(.02,.065,.028),(-.158,q,.055),'abu',.008,parent=e)
+e=empty((.8,1.6,D+.035),(0,0,R(8))); ball('mouse',.2,(0,0,0),'gelap',(.82,1.28,.86),parent=e,cut=0); lathe('roda',[(0,-.025),(.045,-.025),(.045,.025),(0,.025)],(0,.12,.145),'kenop',(0,R(90),0),20,.008,parent=e)
+P_=[(0,.2*1.28*math.cos(a),.2*.86*math.sin(a)+.0015) for a in[.18+q*.11 for q in range(11)]]; tube('garis',P_,.0045,'gelap2',parent=e)
+P_=[(.2*.82*math.sin(a),.055,.2*.86*.965*math.cos(a)+.0015) for a in[-1.35+q*.18 for q in range(16)]]; tube('garis',P_,.0045,'gelap2',parent=e)
+for q in(-.06,.02): box('sampingM',(.02,.065,.028),(-.158,q,.055),'abu',.008,parent=e)
 mark('mouse',(.8,1.6,D+.035))
 # bin
 bx,by=1.02,2.85
