@@ -91,3 +91,55 @@ if True:
             for a in [a.name for a in c.data.attributes if a.name in('oco','ornd')]: c.data.attributes.remove(c.data.attributes[a])
     only(*[c for c,_,_ in cp]); bpy.ops.export_scene.gltf(filepath=OUT+f'/mentah-{MODE}.glb',export_format='GLB',use_selection=True,export_normals=False,export_materials='EXPORT',export_yup=True,export_apply=False,export_animations=False,export_attributes=False)
     for c,o,nm in cp: O.remove(c); o.name=nm
+# ---------- cetak
+if MODE=='malam': from malam import malam; malam()
+sc.render.engine='CYCLES'; p=bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type='OPTIX'; p.get_devices()
+for d in p.devices: d.use=d.type=='OPTIX'
+print('ALAT',[(d.name,d.type,d.use) for d in p.devices]); sc.cycles.device='GPU'; print('BERSIH BAWAAN',sc.cycles.use_denoising); sc.cycles.use_denoising=False; sc.cycles.use_adaptive_sampling=False; sc.cycles.max_bounces=4; sc.render.use_persistent_data=True
+b=sc.render.bake; b.margin=8; b.margin_type='EXTEND'; b.use_selected_to_active=False
+sc.render.image_settings.file_format='OPEN_EXR'; sc.render.image_settings.color_depth='16'; sc.render.image_settings.color_mode='RGB'
+def target(img):
+    for m in bpy.data.materials:
+        if not m.node_tree: continue
+        n=m.node_tree.nodes.get('cetak') or m.node_tree.nodes.new('ShaderNodeTexImage'); n.name='cetak'; n.image=img; m.node_tree.nodes.active=n
+def joined(os_,pos=None):
+    cp=[]
+    for o in os_:
+        c=o.copy(); c.data=o.data.copy(); sc.collection.objects.link(c); o.hide_render=True; c.hide_render=False
+        if pos and o.name in pos: c.location=o.location+V(pos[o.name])
+        cp.append(c)
+    vl.update(); only(*cp); bpy.ops.object.join() if len(cp)>1 else None; return vl.objects.active
+# laci dan tutup dicetak dalam posisi terbuka supaya bagian dalamnya tidak hitam
+OPEN={'laci_1':(0,-.95,0),'laci_2':(0,-.95,0),'laci_3':(0,-.95,0),'surat':(.2,-.41,0),'sampah_tutup':(0,0,.5)}
+import time; import numpy as np
+# Mode 'kosong' untuk animasi masuk: ruang dicetak tanpa barang, barangnya dicetak terpisah-pisah di luar kamar.
+KOSONG=MODE=='kosong'
+if KOSONG:
+    GERAK=[o for s in('kamar','meja') for o in SETS[s] if o.name not in('ruang','area_meja')]; OPEN={}
+    for i,o in enumerate(GERAK):
+        P=[o.matrix_world@V(c) for c in o.bound_box]; c=sum(P,V())/8; OPEN[o.name]=((i%11-5)*3.4-c.x,-10-(i//11)*3.6-c.y,-1.55-min(p.z for p in P))
+for s,os_ in SETS.items():
+    if len(A)>5 and A[5]!='semua' and s not in A[5].split(','): continue
+    g.hide_render=s=='latar'; t0=time.time(); size,spp=SIZE[s]; img=bpy.data.images.new(s,size,size,alpha=False,float_buffer=True); img.colorspace_settings.name='Linear Rec.709'; target(img)
+    if KOSONG:
+        for o in GERAK: o.hide_render=True
+    main=[o for o in os_ if o.name not in OPEN]; mv=[o for o in os_ if o.name in OPEN]
+    sc.cycles.samples=spp; n=max(1,size//KOTAK); buf=np.zeros((size,size,4),np.float32); s1=size//n
+    if n>1: bpy.data.images.remove(img)
+    for ty in range(n):
+        for tx in range(n):
+            if n>1: img=bpy.data.images.new('ubin',s1,s1,alpha=False,float_buffer=True); img.colorspace_settings.name='Linear Rec.709'; target(img)
+            for grup,pos in((main,None),(mv,OPEN)):
+                if not grup: continue
+                for o in mv:   # tutup disingkirkan dulu supaya dalam kotak dan tempat sampah kena cahaya
+                    if o.name.endswith('_tutup') and not KOSONG: o.hide_render=pos is None
+                j=joined(grup,pos); uv=j.data.uv_layers[0].data; a=np.empty(len(uv)*2,np.float32); uv.foreach_get('uv',a); a=a.reshape(-1,2)*n-(tx,ty); uv.foreach_set('uv',a.ravel().astype(np.float32)); j.data.update()
+                b.use_clear=pos is None; bpy.ops.object.bake(type='COMBINED'); O.remove(j)
+                if pos is None:
+                    for o in main: o.hide_render=False
+            for o in mv: o.hide_render=KOSONG
+            px=np.empty(s1*s1*4,np.float32); img.pixels.foreach_get(px); buf[ty*s1:(ty+1)*s1,tx*s1:(tx+1)*s1]=px.reshape(s1,s1,4)
+            if n>1: bpy.data.images.remove(img); print('UBIN',s,tx,ty,round(time.time()-t0),flush=True)
+    if n>1: img=bpy.data.images.new(s,size,size,alpha=False,float_buffer=True); img.colorspace_settings.name='Linear Rec.709'
+    img.pixels.foreach_set(buf.ravel())
+    img.filepath_raw=f'{OUT}/{s}-{MODE}.exr'; img.file_format='OPEN_EXR'; img.save(); bpy.data.images.remove(img); print('CETAK',s,MODE,round(time.time()-t0),'dtk',flush=True)
