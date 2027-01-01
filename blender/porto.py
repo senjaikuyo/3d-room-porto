@@ -247,3 +247,14 @@ for i in range(3):
     box('dasar',(.94,1.2,.05),(QX,QY-.1,z+.06),'laci',.01); box('blk',(.94,.05,.5),(QX,QY+.48,z+.06),'laci',.01)
     for s in(-1,1): box('sisiL',(.05,1.2,.5),(QX+s*.46,QY-.1,z+.06),'laci',.01)
     mark(f'laci_{3-i}',(QX,QY-.74,z+.41))
+# ---------- chair
+e=empty((-1.5,-.3,0),(0,0,R(-22)))
+prism('dudukK',rr(1.5,1.42,.32),.16,'gelap2',(0,0,1.42),bev=.06,seg=5,parent=e); prism('empuk',rr(1.46,1.38,.36),.34,'gelap',(0,0,1.56),bev=.155,seg=8,parent=e)
+prism('sandar',rr(1.36,1.5,.36),.4,'gelap',(0,-.58,2.95),(R(97),0,0),.185,9,parent=e)
+tube('tulang',[(0,-.35,1.46),(0,-.82,1.5),(0,-1.0,1.8),(0,-1.0,2.6)],.12,'gelap2',True,parent=e)
+mark('kursi_atas',(-1.5,-.3,1.42))
+lathe('poros',[(0,.5),(.13,.5),(.13,.95),(.085,.97),(.085,1.44),(0,1.44)],(0,0,0),'gelap2',bev=.015,parent=e)
+for i in range(5):
+    a=R(72*i+18); c_,s_=math.cos(a),math.sin(a); tube('kakiK',[(0,0,.6),(c_*.4,s_*.4,.56),(c_*.78,s_*.78,.36)],.085,'gelap2',True,parent=e)
+    lathe('roda',[(0,-.09),(.15,-.09),(.15,.09),(0,.09)],(c_*.8,s_*.8,.18),'gelap',(R(90),0,a+R(30)),28,.035,parent=e)
+mark('diam')
