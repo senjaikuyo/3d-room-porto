@@ -166,3 +166,14 @@ B=[(.2,1.2,'marun'),(.17,1.2,'marun'),(.22,1.2,'marun'),(.17,1.03,'awan'),(.2,1.
 for t,h,m in B: book(x,t,h,m); x+=t+.012
 book(x+.245,.19,1.03,'marun',R(-13))
 GR['_lewat']=[]   # lima barang lama di sini sudah diganti; angka acaknya tetap dipakai supaya serat kayu lain tidak berubah
+# ---------- desk
+DX0,DX1,DY0,DY1,DZ=-2.85,2.05,1.0,3.42,2.4
+box('meja',(DX1-DX0,DY1-DY0,.36),((DX0+DX1)/2,(DY0+DY1)/2,DZ),'meja',.05,seg=4)
+for xx in(DX0+.3,DX1-.3): box('kaki',(.26,DY1-DY0-.35,DZ-.03),(xx,(DY0+DY1)/2+.06,.03),'gelap',.04)
+box('sekat',(DX1-DX0-.8,.14,1.1),((DX0+DX1)/2,DY1-.35,DZ-1.12),'gelap',.03)
+D=DZ+.36
+box('pita',(DX1-DX0-.5,.05,.12),((DX0+DX1)/2,DY0+.16,DZ-.11),'gelap2',.02)
+for xx in(DX0+.3,DX1-.3):
+    for yy in(DY0+.35,DY1-.25): lathe('kakiK',[(0,0),(.09,0),(.09,.05),(0,.05)],(xx,yy,-.005),'gelap2',bev=.012,k=20)
+lathe('lubangkabel',[(0,-.02),(.13,-.02),(.13,.02),(.09,.028),(.08,.006),(0,.006)],(-1.8,DY1-.24,D),'gelap2',k=28)
+rbox('alasmeja',(3.75,1.5,.035),.14,(-.4,1.88,D),'alas_naga',.012)
