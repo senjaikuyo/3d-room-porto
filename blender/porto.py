@@ -432,3 +432,15 @@ for g_ in TANAM-set(JEPANG):
         if o.name.startswith('semak'): m=o.modifiers.new('s','SUBSURF'); m.render_levels=m.levels=0
         if o.name.startswith('kelopak'): m=o.modifiers.new('d','DECIMATE'); m.ratio=.25
         if o.name.startswith('daun'): o.modifiers.remove(o.modifiers['b']); m=o.modifiers.new('d','DECIMATE'); m.ratio=.6
+# ---------- backdrop, light, camera
+vs=[];fs=[]; prof=[(-60,0),(18,0),(24,1),(29,4),(33,9),(35,16),(36,60)]
+import itertools
+f=V((-1,1,0)).normalized(); r_=V((1,1,0)).normalized()
+for d,z in prof:
+    for s in(-80,80): p=f*d+r_*s; vs.append((p.x,p.y,z+GZ-.32))
+fs=[(2*i,2*i+1,2*i+3,2*i+2) for i in range(len(prof)-1)]
+o=mesh('latar',vs,fs); o.data.materials.append(MAT['latar']); o.data.polygons.foreach_set('use_smooth',[True]*len(fs)); s=o.modifiers.new('s','SUBSURF'); s.render_levels=3
+wd=bpy.data.worlds.new('w'); sc.world=wd; wd.use_nodes=True; nt=wd.node_tree; sky=nt.nodes.new('ShaderNodeTexSky'); sky.sky_type='SINGLE_SCATTERING'; sky.sun_elevation=.6; sky.sun_rotation=float(A[4]) if len(A)>4 else .808; sky.sun_size=.289; sky.sun_intensity=.4; sc.view_settings.exposure=-.3
+bg=nt.nodes['Background']; nt.links.new(sky.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=.5
+mark('latar')
+l=bpy.data.lights.new('meja','AREA'); l.shape='RECTANGLE'; l.size=1.5; l.size_y=.14; l.energy=22; l.color=(1,.72,.4); lo=bpy.data.objects.new('meja',l); col.objects.link(lo); bpy.context.view_layer.update(); lo.matrix_world=bar.matrix_world@M.Translation((0,0,-.08))
