@@ -177,3 +177,24 @@ for xx in(DX0+.3,DX1-.3):
     for yy in(DY0+.35,DY1-.25): lathe('kakiK',[(0,0),(.09,0),(.09,.05),(0,.05)],(xx,yy,-.005),'gelap2',bev=.012,k=20)
 lathe('lubangkabel',[(0,-.02),(.13,-.02),(.13,.02),(.09,.028),(.08,.006),(0,.006)],(-1.8,DY1-.24,D),'gelap2',k=28)
 rbox('alasmeja',(3.75,1.5,.035),.14,(-.4,1.88,D),'alas_naga',.012)
+# stand + laptop
+LX,LY=-.45,2.4
+rbox('dudukan',(1.95,1.1,.08),.12,(LX,LY,D+.3),'gelap',.03)
+for s in(-1,1): tube('kakiD',[(LX+s*.78,LY-.4,D+.3),(LX+s*.78,LY-.4,D+.09),(LX+s*.78,LY+.4,D+.09),(LX+s*.78,LY+.4,D+.3)],.05,'gelap')
+for s in(-1,1): box('bibir',(.3,.07,.12),(LX+s*.5,LY-.55,D+.32),'gelap',.025)
+for s in range(5): box('celah',(.9,.05,.012),(LX,LY-.3+s*.15,D+.372),'gelap2',.004)
+mark('diam'); e=empty((LX,LY-.02,D+.39)); LW,LD=1.75,1.12
+rbox('laptop',(LW,LD,.09),.09,(0,0,0),'gelap2',.03,parent=e); rbox('dek',(LW-.18,.52,.012),.04,(0,.17,.087),'gelap',.004,parent=e); rbox('touch',(.52,.3,.01),.04,(0,-.33,.087),'gelap',.004,parent=e)
+for r in range(4):
+    for q in range(13): box('tl',(.105,.095,.018),(-.72+q*.12,.355-r*.12+.01,.095),'gelap2',.012,seg=2,parent=e)
+for q in(-.42,-.27): box('port',(.012,.1,.03),(LW/2,q+.35,.032),'layar',.004,parent=e)
+box('port',(.012,.07,.03),(-LW/2,.2,.032),'layar',.004,parent=e); box('spasi',(.5,.075,.018),(-.1,-.125+.0,.095),'gelap2',.012,seg=2,parent=e)
+for q in(-.72,-.6,-.48,.24,.36,.48,.6,.72): box('tl',(.105,.075,.018),(q,-.125,.095),'gelap2',.012,seg=2,parent=e)
+s=empty((0,LD/2-.03,.09),(R(-14),0,0)); s.parent=e
+prism('layar',rr(LW,1.16,.09),.075,'gelap2',(0,.0375,.58),(R(90),0,0),.028,parent=s); prism('kaca',rr(LW-.14,1.0,.04),.01,'layar',(0,-.036,.59),(R(90),0,0),.002,parent=s)
+ball('kamera',.014,(0,-.036,1.125),'abu',parent=s); tube('engsel',[(-.5,0,.0),(.5,0,.0)],.04,'gelap',parent=s)
+box('sisi',(.34,.008,.92),(-.6,-.049,.13),'gelap2',.002,parent=s)
+for i,l in enumerate((.2,.15,.22,.17,.2)): box('b',(l,.008,.035),(-.74+l/2,-.057,.92-i*.115),'t2',.004,parent=s)
+for i,(o_,l,m) in enumerate(((0,.32,'t1'),(.08,.55,'t2'),(.08,.42,'t3'),(.16,.5,'t2'),(.16,.3,'t1'),(.08,.24,'t3'),(0,.62,'t2'),(.08,.36,'t1'))): box('b',(l,.008,.038),(-.33+o_+l/2,-.05,.95-i*.108),m,.004,parent=s)
+mark('laptop',(LX,LY,D+.38))
+tube('kabel',[(LX-.88,LY+.2,D+.44),(LX-1.2,LY+.28,D+.3),(LX-1.35,LY+.55,D+.1),(LX-1.35,DY1-.24,D+.0)],.028,'gelap',True)
