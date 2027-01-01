@@ -1,56 +1,70 @@
-# Kamar Afif
+# senja folio~
 
-Portofolio berbentuk kamar 3D. Tayang di [senjaikuyo.my.id](https://senjaikuyo.my.id).
+My portfolio, built as a 3D version of my room. It's live at [senjaikuyo.my.id](https://senjaikuyo.my.id).
 
-![Kamar 3D dengan meja, laptop, rak buku, dan taman kecil](docs/kamar.jpg)
+![A small 3D room with a desk, a laptop, a bookshelf and a garden](docs/kamar.jpg)
 
-Hampir semua benda bereaksi kalau diarahkan atau ditekan, dan sengaja tidak diberi penunjuk. Laptop di meja bisa dipakai: ada daftar proyek, kamera untuk memotret kamarnya, musik, kegiatan GitHub, terminal, catatan, dan komentar. Coba juga mengetik: keyboard di meja ikut tertekan.
+Almost everything reacts when you hover over it or click it, and nothing tells you so on purpose. The laptop on the desk works: it has my projects, a camera for taking pictures of the room, music, GitHub activity, a terminal, notes and comments. You can press the keys of the little keyboard one by one with your mouse, or just type.
 
-![Layar laptop di dalam kamar](docs/laptop.jpg)
+![The laptop screen inside the room](docs/laptop.jpg)
 
-## Cara kerjanya
+## Music
 
-- Kamar digambar di browser pengunjung dengan Three.js. Server hanya mengirim berkas statis.
-- Modelnya dibuat dengan skrip Python di Blender (`blender/porto.py`). Cahaya dan bayangannya dicetak dulu ke tekstur, jadi browser tidak menghitung cahaya.
-- `index.html` langsung menampilkan layar Start. Kamarnya dimuat di belakang layar itu, mulai dari tekstur 2048, lalu 4096 dan tekstur malam menyusul.
-- Kamar hanya digambar ulang kalau ada yang bergerak.
-- Lagu di aplikasi Musik disusun dan dibunyikan langsung oleh browser (`src/musik.js`), jadi tidak ada berkas lagu.
-- Kegiatan GitHub diambil server tiap 6 jam lewat `deploy/github.sh`. Salinan untuk di laptop: `npm run github`.
-- Komentar memakai [giscus](https://giscus.app) dan disimpan di [Discussions](https://github.com/senjaikuyo/3d-room-porto/discussions) repo ini.
+"2:23 AM" starts when you press Start. The other two songs are in the Music app on the laptop.
 
-Gayanya terinspirasi dari [Sooah's Room Folio](https://www.sooahs-room-folio.com/). Model dan kodenya dibuat sendiri.
+| Song | By | From | Source |
+| --- | --- | --- | --- |
+| 2:23 AM | しゃろう (Sharou) | | [YouTube](https://youtu.be/slt_Bav8nsQ), [OpenTracks](https://opentracks.com/en/bgm/detail/13494) |
+| Color Your Night | Lotus Juice, Azumi Takahashi, ATLUS Sound Team | Persona 3 Reload | [YouTube](https://youtu.be/j9Sn1nFGQQ8) |
+| Mice on Venus | C418 | Minecraft Volume Alpha | [YouTube](https://youtu.be/DZ47H84Bc_Q) |
 
-## Menjalankan
+The songs belong to their artists. They play through YouTube's own player, so there are no music files in this repo. YouTube asks for the player to stay visible while it plays, which is why there is a small video in the corner.
+
+## How it works
+
+- Three.js draws the room in the visitor's browser. The server only sends static files.
+- The model comes from a Python script for Blender (`blender/porto.py`). Light and shadows are baked into textures first, so the browser doesn't have to work them out.
+- `index.html` shows the Start screen right away. The room loads behind it with 2048 textures. The 4096 ones and the night textures follow later.
+- The room is only redrawn when something moves.
+- GitHub activity is fetched by the server every 6 hours with `deploy/github.sh`. To refresh the local copy, run `npm run github`.
+- Comments use [giscus](https://giscus.app) and live in this repo's [Discussions](https://github.com/senjaikuyo/3d-room-porto/discussions).
+
+The style is inspired by [Sooah's Room Folio](https://www.sooahs-room-folio.com/). The model and the code are my own. The fonts are [Cherry Bomb One](https://fonts.google.com/specimen/Cherry+Bomb+One) and [Mali](https://fonts.google.com/specimen/Mali).
+
+## Running it
 
     npm install
-    npm run dev        # saat mengubah kode
-    npm run build      # hasil di dist/
-    npm test           # butuh Microsoft Edge. Tiap berkas di tests/ bisa dijalankan sendiri
+    npm run dev        # while changing the code
+    npm run build      # the result goes to dist/
+    npm test           # needs Microsoft Edge. Every file in tests/ also runs on its own
 
-- Teks: `src/isi.json`
-- Reaksi tiap benda: `DAFTAR` di `src/sentuh.js`. Kuat pantulannya: fungsi `jelly`
-- Aplikasi di laptop: `ISI` di `src/os.js`
-- Foto layar laptop: taruh 3 sampai 6 foto mendatar di `foto-layar/`, lalu `npm run foto`
-- Gambar proyek: taruh di `foto-karya/` dengan nama proyeknya (`inside-co.png`), lalu perintah yang sama
+Names and comments in the code are in Indonesian.
 
-## Mengubah model atau cahaya
+- Text: `src/isi.json`
+- Songs: `LAGU` in `src/musik.js`
+- How each object reacts: `DAFTAR` in `src/sentuh.js`. How strong the bounce is: the `jelly` function
+- Apps on the laptop: `ISI` in `src/os.js`
+- Photos on the laptop screen: put 3 to 6 landscape photos in `foto-layar/`, then run `npm run foto`
+- Project pictures: put them in `foto-karya/` named after the project (`inside-co.png`), then run the same command
 
-Jalankan berurutan. `BL` adalah `blender` 5.3 dan `X` folder sementara.
+## Changing the model or the light
 
-    python blender/motif.py blender/motif        # butuh Pillow
-    BL -b --factory-startup -P blender/porto.py -- "$PWD/blender/porto.blend" "$PWD/blender/motif"   # alamat lengkap
+Run these in order, after `npm install` (the wooden sign uses the font from `node_modules`). `BL` is `blender` 5.3 and `X` is a temporary folder.
+
+    python blender/motif.py blender/motif        # needs Pillow
+    BL -b --factory-startup -P blender/porto.py -- "$PWD/blender/porto.blend" "$PWD/blender/motif"   # full paths
     BL -b --factory-startup blender/porto.blend -P blender/poros.py -- X/benda.json
     BL -b --factory-startup blender/porto.blend -P blender/bake.py -- X siang 96 112 192
     BL -b --factory-startup blender/porto.blend -P blender/bake.py -- X malam 96 112 192
-    BL -b --factory-startup blender/porto.blend -P blender/bake.py -- X kosong 96 96 48 kamar,meja 2048   # kamar tanpa barang, untuk animasi masuk
+    BL -b --factory-startup blender/porto.blend -P blender/bake.py -- X kosong 96 96 48 kamar,meja 2048   # the empty room, for the entrance
     BL -b --factory-startup -P blender/olah.py -- X X kamar-siang meja-siang latar-siang kamar-malam meja-malam latar-malam kamar-kosong meja-kosong
-    node alat-model.mjs X/mentah-siang.glb       # kamar.bin (gzip) dan kamar.glb (cadangan)
-    node alat-tekstur.mjs X                      # AVIF, dan WebP untuk browser lama
+    node alat-model.mjs X/mentah-siang.glb       # kamar.bin (gzip) and kamar.glb (fallback)
+    node alat-tekstur.mjs X                      # AVIF, and WebP for older browsers
 
-## Menayangkan
+## Deploying
 
-    npm run deploy          # bangun, kirim sebagai rilis baru, lalu pindah ke sana
-    npm run deploy:mundur   # kembali ke rilis sebelumnya
-    ALAMAT=https://senjaikuyo.my.id node tests/mulai.mjs   # uji situs yang sudah tayang
+    npm run deploy          # build, send it as a new release, then switch to it
+    npm run deploy:mundur   # go back to the previous release
+    ALAMAT=https://senjaikuyo.my.id node tests/mulai.mjs   # test the live site
 
-Tulis alamat server di `deploy/tujuan.txt` (tidak ikut Git). Pengaturan wadahnya ada di `deploy/`.
+Write the server address in `deploy/tujuan.txt` (not in Git). The container settings are in `deploy/`.
