@@ -82,3 +82,20 @@ def ball(name,r,at,m,sc3=(1,1,1),rot=(0,0,0),parent=None,cut=None):
     bm.to_mesh(me); bm.free(); o=bpy.data.objects.new(name,me); col.objects.link(o); o.scale=sc3; o.location=at; o.rotation_euler=rot; return finish(o,m,parent=parent)
 def empty(at,rot=(0,0,0)):
     e=bpy.data.objects.new('e',None); col.objects.link(e); e.location=at; e.rotation_euler=rot; return e
+# ---------- shell: interior x -3.5..3.5, y -2.2..3.5
+X0,X1,Y0,Y1,T,H=-3.5,3.5,-1.65,3.5,.42,6.75
+w=prism('dinding',[(X0-T,Y0),(X0,Y0),(X0,Y1),(X1,Y1),(X1,Y1+T),(X0-T,Y1+T)],H+.45,'dinding',(0,0,-.45),bev=.1,seg=5)
+WY0,WY1,WZ0,WZ1=-.6,1.15,2.75,5.35
+c=box('cut',(2,WY1-WY0,WZ1-WZ0),(X0-.2,(WY0+WY1)/2,WZ0),None,0); c.modifiers.clear(); c.hide_render=True
+bo=w.modifiers.new('bo','BOOLEAN'); bo.object=c; bo.solver='EXACT'; w.modifiers.move(1,0)
+lis=.24
+prism('lis',[(X0-T-lis,Y0-lis),(X0+.16,Y0-lis),(X0+.16,Y1-.16),(X0-T-lis,Y1+T+lis)],.52,'kayuY',(0,0,H+.12),bev=.075,seg=4); prism('lis',[(X0+.16,Y1-.16),(X1+lis,Y1-.16),(X1+lis,Y1+T+lis),(X0-T-lis,Y1+T+lis)],.52,'kayu',(0,0,H+.12),bev=.075,seg=4)
+prism('lis2',[(X0-T-.12,Y0-.12),(X0+.08,Y0-.12),(X0+.08,Y1-.08),(X0-T-.12,Y1+T+.12)],.2,'kayuY',(0,0,H-.06),bev=.05); prism('lis2',[(X0+.08,Y1-.08),(X1+.12,Y1-.08),(X1+.12,Y1+T+.12),(X0-T-.12,Y1+T+.12)],.2,'kayu',(0,0,H-.06),bev=.05)
+cx,cy=(X0-T+X1)/2,(Y0+Y1+T)/2; dx,dy=X1-X0+T,Y1+T-Y0
+box('plint',(dx+.02,dy+.02,.62),(cx,cy,-.8),'dinding',.11,seg=5)
+box('alas',(dx+.55,dy+.55,.55),(cx,cy,-1.3),'alas',.11,seg=5)
+n=6; pw=(Y1-Y0)/n
+for i in range(n):
+    y=Y0+pw*(i+.5); off=[2.1,-1.0,.6][i%3]; cuts=[X0,off,X1]
+    for a,b in zip(cuts,cuts[1:]): box('papan',(b-a-.025,pw-.025,.2),((a+b)/2,y,-.17),'kayu',.028)
+box('skirtL',(.1,Y1-Y0-.1,.3),(X0+.05,(Y0+Y1)/2,.03),'panel',.03); box('skirtB',(5.6,.1,.3),(-.7,Y1-.05,.03),'panel',.03)
